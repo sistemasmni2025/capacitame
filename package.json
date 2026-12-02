@@ -1,0 +1,7 @@
+{
+  "name": "capacitame",
+  "private": true,
+  "scripts": {
+    "dev": "iniciar.bat"
+  }
+}

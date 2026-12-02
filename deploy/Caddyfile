@@ -1,0 +1,10 @@
+# Capacitame detras de Caddy: HTTPS automatico (Let's Encrypt) y redireccion de http a https.
+# instalar.sh reemplaza __DOMINIO__ y __PUERTO__.
+__DOMINIO__ {
+	encode gzip
+	reverse_proxy 127.0.0.1:__PUERTO__ {
+		# el servidor usa esta IP para el freno de intentos de login
+		header_up X-Real-IP {remote_host}
+	}
+	header Strict-Transport-Security "max-age=31536000"
+}

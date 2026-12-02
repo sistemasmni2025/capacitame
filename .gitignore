@@ -1,0 +1,22 @@
+# datos reales (usuarios, progreso) y respaldos: nunca al repositorio
+capacitame.db*
+*.db
+respaldos/
+respaldo-videos/
+
+# videos: pesan GB y varios pasan el limite de 100 MB de GitHub; se suben al servidor por WinSCP
+videos/*.mp4
+*.tmp.mp4
+
+# generados o locales
+*.log
+__pycache__/
+.claude/
+herramientas/transcripciones/
+herramientas/autotanque/audio/
+herramientas/autotanque/respaldo/
+herramientas/autotanque/modelos/
+
+# contenido real del curso: trae las respuestas correctas de las evaluaciones (repo publico)
+curso.json
+herramientas/checklist_contenido.json

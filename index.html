@@ -1,0 +1,1176 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capacitame · Gas Express Nieto</title>
+<link rel="icon" href="assets/emblema.png">
+<style>
+:root{--bg:#072235;--nav:rgba(6,32,51,.92);--txt:#fff;--mut:#bfe3e8;--rojo:#e3263a;--azul:#1fb5b8;--azul2:#3fe0d0;--oscuro:#04202e;--linea:rgba(255,255,255,.16);--ok:#28c76f;--ease:cubic-bezier(.25,.46,.45,.94)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--txt);background:radial-gradient(ellipse at 15% 105%,rgba(63,224,208,.55),transparent 55%),linear-gradient(180deg,#072235 0%,#0b3a4c 55%,#127784 100%) fixed;font-family:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;letter-spacing:.2px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--azul2);outline-offset:2px}
+[hidden]{display:none!important}
+nav .marca .wordmark{display:block;height:34px;width:auto;border-radius:0}
+
+/* ---------- acceso ---------- */
+#auth{position:relative;overflow:hidden;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 16px;gap:24px}
+#auth::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 50% 42%,rgba(7,34,53,.5) 0%,rgba(7,34,53,.93) 68%),linear-gradient(transparent 55%,rgba(18,119,132,.55))}
+#auth>*:not(.muro){position:relative;z-index:2}
+.muro{position:absolute;inset:-25% -15%;display:flex;flex-direction:column;justify-content:center;gap:18px;transform:rotate(-9deg)}
+.muro .fila{display:flex;gap:18px;width:max-content;animation:desliza 70s linear infinite}
+.muro .fila:nth-child(even){animation-direction:reverse;animation-duration:90s}
+@keyframes desliza{to{transform:translateX(-50%)}}
+.poster{position:relative;flex-shrink:0;width:270px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;display:flex;align-items:flex-end;padding:14px 16px;font-weight:800;font-size:19px;line-height:1.15;text-shadow:0 2px 8px rgba(0,0,0,.4);border:2px solid rgba(255,255,255,.14);box-shadow:0 14px 28px rgba(0,0,0,.45);background-size:cover;background-position:center}
+.poster::before{content:"";position:absolute;right:-26px;top:-26px;width:130px;height:130px;background:url(assets/emblema.png) center/contain no-repeat;opacity:.22}
+.poster.c0{background-image:linear-gradient(135deg,#3fe0d0,#127784)}
+.poster.c1{background-image:linear-gradient(135deg,#e3263a,#6d0f1d)}
+.poster.c2{background-image:linear-gradient(135deg,#2f7be0,#0b2a6b)}
+.poster.c3{background-image:linear-gradient(135deg,#ff9a3c,#c2361b)}
+.poster.c4{background-image:linear-gradient(135deg,#1fb5b8,#072235)}
+.poster.c5{background-image:linear-gradient(135deg,#7f6bff,#1d2a7a)}
+.logo-arco{position:relative;width:min(420px,88%)}
+#auth .banner{display:block;width:100%;position:relative;z-index:1;filter:drop-shadow(0 10px 24px rgba(0,0,0,.45))}
+.arco{position:absolute;left:22%;right:-7%;top:-46%;height:150%;border-top:3px solid #e6fffb;border-radius:50%;filter:drop-shadow(0 0 5px #3fe0d0) drop-shadow(0 0 14px #3fe0d0);-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%);animation:arco 1.8s var(--ease) .3s both}
+@keyframes arco{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -10% 0 0)}}
+.caja{width:min(420px,100%);background:rgba(6,32,51,.55);backdrop-filter:blur(10px);border:1px solid var(--linea);border-radius:10px;padding:28px;box-shadow:0 26px 30px -10px rgba(0,0,0,.7)}
+.tabs{display:flex;margin-bottom:22px;border-bottom:1px solid var(--linea)}
+.tabs button{flex:1;background:none;border:0;padding:12px 0;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;font-size:13px;color:var(--mut);border-bottom:2px solid transparent}
+.tabs button[aria-selected=true]{color:var(--txt);border-color:var(--txt)}
+label{display:block;font-size:13px;color:var(--mut);margin:0 0 14px}
+input,select,textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;background:rgba(255,255,255,.08);border:1px solid var(--linea);border-radius:4px;font-size:15px}
+input:focus,select:focus{border-color:var(--azul2);outline:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:4px;padding:14px 24px;font-size:14px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;transition:all .2s var(--ease)}
+.btn.azul{background:linear-gradient(90deg,var(--azul),var(--azul2));color:var(--oscuro);width:100%}
+.btn.azul:hover{filter:brightness(1.1)}
+.btn.blanco{background:#f9f9f9;color:#000}
+.btn.blanco:hover{background:#c6c6c6}
+.btn.borde{background:rgba(0,0,0,.3);border:1px solid #f9f9f9}
+.btn.borde:hover{background:#f9f9f9;color:#000}
+.error{color:#ff6b78;font-size:14px;min-height:20px;margin:0 0 10px}
+.error.ok{color:var(--azul2)}
+option{color:#10222e;background:#fff}
+.enlace{display:block;margin:-6px 0 12px auto;padding:2px 0;background:none;border:0;color:var(--azul2);font-size:13px;text-decoration:underline}
+.enlace.centro{margin:14px auto 0}
+.ayuda{margin:0 0 16px;color:var(--mut);font-size:14px;line-height:1.5}
+.aviso-sol{display:flex;gap:12px;margin:18px 0 0;padding:14px 16px;border:1px solid #f0d58a;border-radius:10px;background:#fff8e1;color:#5c4300}
+.aviso-sol ul{margin:8px 0 0;padding:0;list-style:none}
+.aviso-sol li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:6px 0;border-top:1px solid #f3e2ae}
+.aviso-sol li span{flex:1;min-width:200px}
+.aviso-sol .btn{width:auto;padding:8px 14px;font-size:12px}
+.chip.pide{background:#fff1cc;color:#7a5200;margin-top:4px}
+.logo-nieto{width:186px;height:66px;border-radius:8px;background:#fff url(assets/logo-nieto.png) -20px -82px/226px auto no-repeat}
+
+/* ---------- navegacion ---------- */
+nav{position:fixed;inset:0 0 auto;height:72px;z-index:20;display:flex;align-items:center;gap:28px;padding:0 36px;transition:background .3s}
+nav.solida{background:var(--nav);backdrop-filter:blur(10px)}
+nav .marca{display:flex;align-items:center;gap:10px}
+nav .marca img{width:44px;height:44px;border-radius:50%}
+.links{display:flex;gap:24px;margin-right:auto}
+.links a{position:relative;display:flex;align-items:center;gap:8px;color:var(--txt);text-decoration:none;font-size:13px;letter-spacing:1.42px;text-transform:uppercase;padding:4px 2px}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:#f9f9f9;border-radius:0 0 4px 4px;transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+.links a:hover::after,.links a.activo::after{transform:scaleX(1)}
+.perfil{position:relative}
+.perfil>button{display:flex;align-items:center;gap:12px;background:none;border:0;font-size:14px}
+.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:var(--oscuro);background:linear-gradient(135deg,var(--azul2),var(--azul));border:2px solid #fff}
+.menu{position:absolute;right:0;top:56px;min-width:200px;background:#0b2a3d;border:1px solid rgba(151,151,151,.34);border-radius:4px;box-shadow:rgba(0,0,0,.5) 0 0 18px;padding:10px}
+.menu p{margin:4px 8px 10px;font-size:12px;color:var(--mut)}
+.menu button{width:100%;text-align:left;background:none;border:0;padding:10px 8px;border-radius:4px;letter-spacing:1px;font-size:13px}
+.menu button:hover{background:rgba(249,249,249,.1)}
+
+main{padding:88px calc(3.5vw + 5px) 40px;min-height:calc(100vh - 140px)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:min(56vw,460px);border-radius:6px;overflow:hidden;display:flex;align-items:flex-end;padding:40px;border:4px solid transparent;box-shadow:rgba(0,0,0,.3) 0 20px 30px -12px;background:linear-gradient(135deg,#127784,#072235)}
+.hero .fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,34,53,.9) 0%,rgba(7,34,53,.45) 45%,rgba(18,119,132,.12) 100%)}
+.hero .emblema{position:absolute;right:6%;top:50%;width:min(30vw,260px);transform:translateY(-50%);border-radius:50%;opacity:.35}
+.hero .texto{position:relative;z-index:1;max-width:560px}
+.hero small{letter-spacing:1.6px;text-transform:uppercase;color:var(--mut)}
+.hero h1{font-size:clamp(28px,4vw,48px);margin:8px 0 10px;line-height:1.05}
+.hero p{color:var(--txt);font-size:16px;line-height:1.5;margin:0 0 22px}
+.hero .acciones{display:flex;gap:14px;flex-wrap:wrap}
+
+/* ---------- mosaicos (estilo "marcas" de Disney+) ---------- */
+.mosaicos{display:grid;grid-template-columns:repeat(4,1fr);gap:25px;margin:32px 0 8px}
+.mosaico{border-radius:10px;padding:18px 20px;background:linear-gradient(rgba(255,255,255,.13),rgba(255,255,255,.04));border:3px solid var(--linea);box-shadow:rgba(0,0,0,.3) 0 20px 30px -12px;transition:all .25s var(--ease);text-align:left}
+.mosaico:hover{transform:scale(1.05);border-color:var(--azul2);box-shadow:0 0 24px rgba(63,224,208,.35)}
+.mosaico b{display:block;font-size:34px}
+.mosaico span{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--mut)}
+button.mosaico{color:inherit;font:inherit}
+button.mosaico[aria-pressed=true]{border-color:var(--azul2)}
+
+/* ---------- fila de tarjetas ---------- */
+h2.fila{font-size:20px;font-weight:600;margin:36px 0 16px}
+.fila-avance{margin-left:8px;font-size:14px;font-weight:600;color:var(--mut)}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:25px}
+.tarjeta{position:relative;padding:0;aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:3px solid var(--linea);background:linear-gradient(rgba(255,255,255,.13),rgba(255,255,255,.04));box-shadow:rgba(0,0,0,.3) 0 20px 30px -12px;transition:all .25s var(--ease);text-align:left}
+.tarjeta:hover{transform:scale(1.05);border-color:var(--azul2);box-shadow:rgb(0 0 0/80%) 0 40px 58px -16px,rgb(0 0 0/72%) 0 30px 22px -10px}
+.tarjeta img,.tarjeta video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.tarjeta .sombra{position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.85))}
+.tarjeta .num{position:absolute;top:10px;left:12px;font-size:28px;font-weight:800;opacity:.9;text-shadow:0 2px 8px #000}
+.tarjeta .estado{position:absolute;top:10px;right:10px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 9px;border-radius:4px;background:rgba(0,0,0,.6)}
+.estado.ok{background:var(--ok);color:#04220f}
+.estado.eval{background:var(--azul2);color:var(--oscuro)}
+.tarjeta .info{position:absolute;left:12px;right:12px;bottom:14px}
+.tarjeta .info b{display:block;font-size:15px;line-height:1.2}
+.tarjeta .info small{color:var(--mut)}
+.tarjeta .barra{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(249,249,249,.25)}
+.tarjeta .barra i{display:block;height:100%;background:var(--azul2)}
+.tarjeta.bloqueada{filter:grayscale(.9) brightness(.55)}
+.tarjeta .info .kicker{display:block;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--azul2);margin-bottom:2px}
+.tarjeta.bloque .info b{font-size:18px}
+.volver-bloques{scroll-margin-top:90px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:8px 0 4px}
+.volver-bloques h2.fila{margin:0}
+.tarjeta.bloqueada:hover{transform:none;border-color:var(--linea)}
+
+/* ---------- leccion (estilo Udemy / Platzi) ---------- */
+#leccion{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;padding:88px calc(3.5vw + 5px) 40px;min-height:calc(100vh - 140px)}
+.volver{background:none;border:0;color:var(--mut);font-size:14px;padding:4px 0;margin-bottom:14px;letter-spacing:.5px}
+.volver:hover{color:var(--txt)}
+.repro{position:relative;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;box-shadow:0 20px 40px -12px rgba(0,0,0,.55)}
+.repro:fullscreen{border-radius:0}
+.repro video{display:block;width:100%;height:100%;background:#000}
+.repro video::cue{background:rgba(0,0,0,.75);font-size:clamp(14px,2vw,22px)}
+.repro.quieto{cursor:none}
+.gran-play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border:0;border-radius:50%;display:grid;place-items:center;color:var(--oscuro);background:rgba(255,255,255,.92);box-shadow:0 0 0 10px rgba(255,255,255,.15);transition:transform .2s var(--ease)}
+.gran-play:hover{transform:scale(1.08)}
+.controles{position:absolute;inset:auto 0 0;padding:30px 14px 8px;background:linear-gradient(transparent,rgba(0,0,0,.85));transition:opacity .3s}
+.repro.quieto .controles{opacity:0}
+.linea{position:relative;height:6px;margin:0 6px 8px;border-radius:3px;background:rgba(255,255,255,.25);cursor:pointer;transition:height .15s}
+.linea:hover{height:9px}
+.linea i{position:absolute;inset:0 auto 0 0;border-radius:3px}
+.linea .lv{background:rgba(255,255,255,.4)}
+.linea .la{background:var(--azul2)}
+.fila-ctl{display:flex;align-items:center;gap:4px}
+.fila-ctl button{width:40px;height:40px;border:0;border-radius:50%;display:grid;place-items:center;background:none}
+.fila-ctl button:hover{background:rgba(255,255,255,.15)}
+.fila-ctl button[aria-pressed=true]{color:var(--azul2)}
+.fila-ctl input[type=range]{width:90px;margin:0;padding:0;border:0;background:none;accent-color:var(--azul2)}
+.tiempo{margin-left:8px;font-size:13px;font-variant-numeric:tabular-nums}
+.fila-ctl .sp{flex:1}
+svg.i{width:22px;height:22px;fill:currentColor}
+.lec-head{display:flex;align-items:flex-start;gap:16px;margin:22px 0 4px}
+.lec-head small{color:var(--mut);font-size:12px;letter-spacing:1.4px;text-transform:uppercase}
+.lec-head h1{margin:6px 0 0;font-size:clamp(22px,2.6vw,30px)}
+.lec-head .btn{margin-left:auto;flex-shrink:0}
+#lecTabs{max-width:none;margin:18px 0;overflow-x:auto;scrollbar-width:none}
+#lecTabs button{flex:none;padding:12px 18px;white-space:nowrap}
+.panel p{line-height:1.65}
+.panel h3{font-size:16px;margin:24px 0 12px}
+.aprende{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px 24px;margin:0;padding:0;list-style:none}
+.aprende li{position:relative;padding-left:28px;line-height:1.45}
+.aprende li::before{content:"\2713";position:absolute;left:0;color:var(--azul2);font-weight:700}
+.transcripcion{position:relative;max-height:420px;overflow:auto;border:1px solid var(--linea);border-radius:10px;background:rgba(6,32,51,.5)}
+.transcripcion button{display:flex;gap:14px;width:100%;text-align:left;background:none;border:0;padding:10px 16px;line-height:1.5}
+.transcripcion button:hover{background:rgba(255,255,255,.06)}
+.transcripcion button.activa{background:rgba(63,224,208,.16)}
+.transcripcion time{flex-shrink:0;padding-top:2px;color:var(--azul2);font-size:13px;font-variant-numeric:tabular-nums}
+.temario{align-self:start;position:sticky;top:88px;overflow:hidden;border:1px solid var(--linea);border-radius:10px;background:rgba(6,32,51,.55);backdrop-filter:blur(10px)}
+.temario header{padding:16px 18px;border-bottom:1px solid var(--linea)}
+.temario header b{display:block;margin-bottom:10px}
+.temario ol{max-height:calc(100vh - 230px);overflow:auto;margin:0;padding:0;list-style:none}
+.temario li.bloque-t{padding:10px 18px;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut);background:rgba(255,255,255,.04);border-bottom:1px solid var(--linea)}
+.temario li button{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--linea);padding:14px 18px}
+.temario li button:hover{background:rgba(255,255,255,.06)}
+.temario li button.actual{background:rgba(63,224,208,.14);box-shadow:inset 3px 0 var(--azul2)}
+.temario li button[aria-disabled=true]{opacity:.5}
+.temario .ico{flex-shrink:0;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;border:2px solid var(--linea)}
+.temario .ico.ok{background:var(--ok);border-color:var(--ok);color:#04220f}
+.temario small{display:block;margin-top:3px;color:var(--mut)}
+@media (max-width:980px){#leccion{grid-template-columns:minmax(0,1fr);padding:84px 16px 32px}.temario{position:static}}
+@media (max-width:600px){.fila-ctl input[type=range],.tiempo{display:none}}
+
+/* ---------- evaluacion ---------- */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(4,24,38,.88);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:40px 16px}
+.mcaja{width:min(720px,100%);background:#0b3045;border:1px solid var(--linea);border-radius:10px;padding:28px;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.mcaja h2{margin:0 0 4px}
+.mcaja>p{color:var(--mut);margin:0 0 20px}
+fieldset{border:1px solid var(--linea);border-radius:8px;padding:14px 16px;margin:0 0 14px}
+legend{font-weight:600;padding:0 6px}
+fieldset label{display:flex;gap:10px;align-items:center;color:var(--txt);font-size:15px;margin:6px 0;padding:8px 10px;border-radius:6px;cursor:pointer}
+fieldset label:hover{background:rgba(249,249,249,.06)}
+fieldset label:has(input:checked){background:rgba(63,224,208,.16)}
+fieldset input{width:auto;margin:0;accent-color:var(--azul2)}
+fieldset.bien{border-color:var(--ok)}
+fieldset.mal{border-color:var(--rojo)}
+fieldset.bien legend::after{content:"  ✓ Correcta";color:var(--ok)}
+fieldset.mal legend::after{content:"  ✗ Incorrecta";color:#ff6b78}
+.resultado{padding:18px;border-radius:8px;margin:6px 0 16px;background:rgba(249,249,249,.06);font-size:16px}
+.mbotones{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+
+/* ---------- admin ---------- */
+.barra-admin{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:28px 0 16px}
+.barra-admin input{max-width:320px;margin:0}
+.tabla{overflow-x:auto;border:1px solid var(--linea);border-radius:10px;background:rgba(6,32,51,.5)}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:860px}
+th{text-align:left;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--mut);padding:14px 16px;border-bottom:1px solid var(--linea)}
+td{padding:14px 16px;border-bottom:1px solid var(--linea);vertical-align:middle}
+tbody tr.u{cursor:pointer}
+tbody tr.u:hover{background:rgba(249,249,249,.05)}
+.prog{display:flex;align-items:center;gap:10px;min-width:150px}
+.prog span{flex:1;height:6px;border-radius:3px;background:rgba(249,249,249,.15);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--azul2)}
+.chip{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 9px;border-radius:4px;background:rgba(249,249,249,.12);white-space:nowrap}
+.chip.ok{background:var(--ok);color:#04220f}
+.chip.medio{background:#f0b429;color:#2b1d00}
+.detalle td{background:rgba(0,0,0,.25)}
+.detalle ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.detalle li{font-size:13px;color:var(--mut)}
+.vacio{padding:40px;text-align:center;color:var(--mut)}
+
+/* ---------- preguntas, notas, anuncios, saludo ---------- */
+:root{--caja:rgba(6,32,51,.5)}
+textarea{min-height:90px;resize:vertical;font-family:inherit;color:inherit}
+input:focus,textarea:focus{border-color:var(--azul2);outline:0}
+.barra-panel{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.barra-panel input{flex:1;min-width:180px;width:auto;margin:0}
+.barra-panel select{width:auto;margin:0}
+.barra-panel .btn{width:auto;padding:12px 18px}
+.caja-form{margin-bottom:16px;padding:16px;border:1px solid var(--linea);border-radius:10px;background:var(--caja)}
+.qa{margin-bottom:10px;border:1px solid var(--linea);border-radius:10px;background:var(--caja)}
+.qa summary{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;cursor:pointer;list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa-cuerpo{flex:1;min-width:0}
+.qa-cuerpo b{display:block}
+.qa-txt{display:block;margin:2px 0 4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--mut)}
+.qa small,.resp small{color:var(--mut)}
+.qa-num{flex-shrink:0;font-weight:700;color:var(--mut)}
+.qa-det{padding:0 16px 16px 62px}
+.pre{margin:0 0 12px;white-space:pre-wrap;line-height:1.55}
+.resp{display:flex;gap:10px;padding:12px 0;border-top:1px solid var(--linea)}
+.resp p{margin:4px 0 0}
+.fResp .btn{width:auto;margin-top:8px;padding:10px 18px}
+.avatar.mini{flex-shrink:0;width:34px;height:34px;font-size:12px;border-width:1px}
+.link-borrar{margin-top:6px;padding:6px 0;background:none;border:0;color:#e3263a;font-size:13px}
+.nota-item{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;padding:12px 14px;border:1px solid var(--linea);border-radius:10px;background:var(--caja)}
+.nota-item>div{flex:1;min-width:0}
+.nota-item small{color:var(--mut)}
+.nota-item p{margin:4px 0 0;white-space:pre-wrap}
+.t-chip{flex-shrink:0;padding:4px 10px;border:0;border-radius:20px;font-size:13px;font-weight:700;color:var(--oscuro);background:var(--azul2)}
+.icono-borrar{padding:4px;background:none;border:0;font-size:16px;color:var(--mut)}
+.anuncio{margin-bottom:12px;padding:16px 18px;border:1px solid var(--linea);border-left:4px solid var(--azul2);border-radius:10px;background:var(--caja)}
+.anuncio h3{margin:0 0 4px;font-size:17px}
+.anuncio small{color:var(--mut)}
+.anuncio p{margin:10px 0 0;white-space:pre-wrap;line-height:1.55}
+.saludo{display:flex;align-items:center;gap:16px;margin:4px 0 22px}
+.saludo .avatar{width:64px;height:64px;font-size:22px}
+.saludo h2{margin:0;font-size:clamp(20px,2.4vw,26px)}
+.saludo small{color:var(--mut)}
+.aviso{display:flex;gap:10px;align-items:flex-start;margin:0 0 22px;padding:12px 16px;border:1px solid rgba(63,224,208,.4);border-radius:10px;background:rgba(63,224,208,.14);line-height:1.45}
+.aviso b{color:var(--azul2)}
+.aviso.urgente{background:rgba(240,180,41,.16);border-color:rgba(240,180,41,.6)}
+.aviso.urgente b{color:#f0b429}
+.aviso.vencido{background:rgba(227,38,58,.18);border-color:rgba(227,38,58,.6)}
+.aviso.vencido b{color:#ff8a95}
+.lado{position:absolute;top:50%;z-index:2;width:40px;height:64px;transform:translateY(-50%);border:0;background:rgba(0,0,0,.55);font-size:30px;opacity:0;transition:opacity .2s}
+.repro:hover .lado,.lado:focus-visible{opacity:1}
+.lado.izq{left:0;border-radius:0 8px 8px 0}
+.lado.der{right:0;border-radius:8px 0 0 8px}
+.fila-ctl .vel{width:auto;padding:0 10px;border-radius:6px;font-size:13px;font-weight:700}
+@media (hover:none){.lado{opacity:.8}}
+
+/* ---------- admin: tema claro de alto contraste para leer datos ---------- */
+.modo-admin main{--txt:#10222e;--mut:#4a6572;--linea:#d5e1e7;--caja:#fff}
+.modo-admin main input,.modo-admin main textarea,.modo-admin main select{background:#fff;border:1px solid #c9d7de;color:#10222e}
+body.modo-admin{background:#eef3f6;color:#10222e}
+.modo-admin nav{background:#072235;color:var(--txt)}
+.admin-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin:8px 0 6px}
+.limite{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;color:#4a6572;font-size:13px}
+.limite label{margin:0}
+.limite input{width:auto}
+.limite .btn{width:auto;padding:12px 16px}
+.admin-head small{color:#4a6572;font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
+.admin-head h1{margin:6px 0 4px;font-size:clamp(26px,3vw,34px);color:#072235}
+.admin-head p{margin:0;color:#4a6572}
+.modo-admin .mosaicos{margin-top:22px}
+.modo-admin .mosaico{background:#fff;border:1px solid #d5e1e7;box-shadow:0 2px 8px rgba(7,34,53,.06);color:#072235}
+.modo-admin .mosaico span{color:#4a6572;font-weight:600}
+.modo-admin .mosaico:hover{transform:translateY(-2px);border-color:#1fb5b8;box-shadow:0 6px 16px rgba(31,181,184,.18)}
+.modo-admin button.mosaico[aria-pressed=true]{border-color:#1fb5b8;box-shadow:inset 0 -4px 0 #1fb5b8}
+.modo-admin [data-f=terminado] b{color:#138a4b}
+.modo-admin [data-f=progreso] b{color:#b07800}
+.modo-admin [data-f=sin] b{color:#6b7f8a}
+.modo-admin .barra-admin input{background:#fff;border:1px solid #c9d7de;color:#10222e}
+.modo-admin .barra-admin input::placeholder{color:#7b8f99}
+.modo-admin .btn.borde{background:#fff;color:#072235;border:1px solid #c9d7de}
+.modo-admin .btn.borde:hover{background:#072235;color:#fff}
+.modo-admin .tabla{background:#fff;border:1px solid #d5e1e7;box-shadow:0 2px 8px rgba(7,34,53,.06)}
+.modo-admin th{background:#f6f9fb;color:#4a6572;font-weight:700;border-bottom:1px solid #d5e1e7}
+.modo-admin td{color:#10222e;font-size:15px;border-bottom:1px solid #e6edf1}
+.modo-admin td b{color:#072235}
+.modo-admin .sub{display:block;margin-top:2px;color:#5b707b;font-size:13px}
+.modo-admin tbody tr.u:hover,.modo-admin tbody tr.abierta{background:#eefafa}
+.chev{display:inline-block;width:16px;color:#1fb5b8;font-weight:700;transition:transform .2s}
+tr.abierta .chev{transform:rotate(90deg)}
+.modo-admin .prog span{background:#e3ebef}
+.modo-admin .prog i{background:#1fb5b8}
+.modo-admin .chip{background:#e6edf1;color:#3b5361;font-size:12px;padding:5px 10px}
+.modo-admin .chip.ok{background:#d6f5e3;color:#0f6b3a}
+.modo-admin .chip.medio{background:#fff1cc;color:#7a5200}
+.modo-admin .chip.atrasado{background:#fde2e4;color:#a1121f;margin-top:4px}
+.modo-admin .detalle td{background:#f6f9fb}
+.modo-admin .detalle li{display:flex;flex-direction:column;align-items:flex-start;gap:6px;color:#10222e}
+.modo-admin .vacio{color:#4a6572}
+.modo-admin footer{color:#4a6572;border-color:#d5e1e7}
+.acciones-u{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid #e1e9ee}
+.acciones-u .btn{padding:10px 16px;font-size:12px}
+.modo-admin .btn.peligro{color:#c0262f;border-color:#f0c4c7}
+.modo-admin .btn.peligro:hover{background:#c0262f;color:#fff}
+.btn.rojo{background:#c0262f;color:#fff}
+.btn.rojo:hover{background:#a01f27}
+.modo-admin .modal{background:rgba(7,34,53,.55)}
+.modo-admin .mcaja{background:#fff;color:#10222e}
+.modo-admin .mcaja>p,.modo-admin .mcaja label,.nota{color:#4a6572}
+.modo-admin .mcaja input{background:#fff;border:1px solid #c9d7de;color:#10222e}
+.modo-admin .error{color:#c0262f}
+.con-boton{display:flex;gap:8px}
+.con-boton input{flex:1;min-width:0}
+.con-boton .btn{margin-top:6px;padding:0 16px;flex-shrink:0}
+.nota{font-size:13px;margin:-4px 0 12px}
+.clave{display:block;width:100%;margin:6px 0 18px;padding:14px;text-align:center;font:700 24px/1.2 ui-monospace,Consolas,monospace;letter-spacing:2px;color:#072235;background:#eefafa;border:1px dashed #1fb5b8;border-radius:8px;cursor:pointer;transition:background .2s}
+.clave:hover{background:#d9f6f3}
+.clave small{display:block;margin-top:6px;font:600 12px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:.5px;color:#1a8f92}
+.clave.copiada{background:#d6f5e3;border-color:#28c76f}
+.clave.copiada small{color:#0f6b3a}
+/* tabla en tarjetas para celular */
+@media (max-width:760px){
+  .modo-admin table,.modo-admin tbody{display:block;min-width:0}
+  .modo-admin thead{display:none}
+  .modo-admin tr.u{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;padding:14px 16px;border-bottom:1px solid #e6edf1}
+  .modo-admin tr.u td{padding:0;border:0;font-size:14px}
+  .modo-admin tr.u td::before{content:attr(data-l);display:block;margin-bottom:2px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#6b7f8a}
+  .modo-admin tr.u td.ancho{grid-column:1/-1}
+  .modo-admin tr.detalle,.modo-admin tr.detalle td{display:block}
+  .acciones-u .btn{flex:1 1 100%}
+}
+
+footer{display:flex;flex-direction:column;align-items:center;gap:10px;padding:28px 16px 36px;color:var(--mut);font-size:12px;border-top:1px solid var(--linea)}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:80;background:#f9f9f9;color:#000;padding:12px 20px;border-radius:4px;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+
+@media (max-width:1100px){.hero .emblema{opacity:.2}}
+@media (max-width:760px){
+  nav{padding:0 16px;gap:14px}
+  .wordmark,.perfil>button>span:first-child,.links a span{display:none}
+  main{padding:84px 16px 32px}
+  .hero{padding:24px;min-height:340px}
+  .hero .emblema{opacity:.25;right:-40px;width:220px}
+  .mosaicos{grid-template-columns:repeat(2,1fr);gap:14px}
+  .mosaico b{font-size:26px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ===== Acceso / Registro ===== -->
+<section id="auth" hidden>
+  <div class="muro" id="muro" aria-hidden="true"></div>
+  <div class="logo-arco"><span class="arco"></span><img class="banner" src="assets/capacitame-logo.png" alt="Capacitame"></div>
+  <div class="caja">
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="login">Iniciar sesión</button>
+      <button role="tab" aria-selected="false" data-tab="registro" hidden>Registrarme</button>
+    </div>
+    <form id="fLogin">
+      <label>Usuario o número de empleado<input name="usuario" required autocomplete="username" autocapitalize="none"></label>
+      <label>Contraseña<input name="password" type="password" required autocomplete="current-password"></label>
+      <button type="button" class="enlace" id="olvide">¿Olvidaste tu contraseña?</button>
+      <p class="error"></p>
+      <button class="btn azul">Entrar</button>
+    </form>
+    <form id="fRecuperar" hidden>
+      <p class="ayuda">Escribe tu usuario o número de empleado. Un administrador restablecerá tu contraseña y te la hará llegar en persona o por tu supervisor.</p>
+      <label>Usuario o número de empleado<input name="usuario" required autocapitalize="none" autocomplete="username"></label>
+      <p class="error"></p>
+      <button class="btn azul">Enviar solicitud</button>
+      <button type="button" class="enlace centro" id="volverLogin">&larr; Volver a iniciar sesión</button>
+    </form>
+    <form id="fRegistro" hidden>
+      <label>Nombre completo<input name="nombre" required autocomplete="name"></label>
+      <label>Nombre de usuario<input name="usuario" required autocomplete="username" autocapitalize="none" placeholder="Ej. juan.lopez" pattern="[A-Za-z0-9._\-]{3,30}" title="De 3 a 30 letras o números, sin espacios (se permiten . _ -)"></label>
+      <label>Número de empleado<input name="empleado" required autocomplete="off"></label>
+      <label>Empresa<select name="empresa" required><option selected>Gas Express Nieto</option></select></label>
+      <label>Puesto<input name="puesto" required placeholder="Ej. Operador, Ayudante, Ventas"></label>
+      <label>Sucursal/Planta<select name="sucursal" id="selPlanta" required><option value="" selected disabled>Selecciona tu sucursal/planta</option></select></label>
+      <label>Correo (opcional)<input name="correo" type="email" autocomplete="email"></label>
+      <label>Contraseña<input name="password" type="password" required minlength="6" autocomplete="new-password"></label>
+      <p class="error"></p>
+      <button class="btn azul">Crear mi cuenta</button>
+    </form>
+  </div>
+</section>
+
+<!-- ===== Aplicacion ===== -->
+<div id="app" hidden>
+  <nav id="nav">
+    <a class="marca" href="#" aria-label="Inicio"><img src="assets/emblema.png" alt=""><img class="wordmark" src="assets/capacitame-logo.png" alt="Capacitame"></a>
+    <div class="links" id="links"></div>
+    <div class="perfil">
+      <button id="btnPerfil" aria-haspopup="true" aria-expanded="false"><span id="nomPerfil"></span><span class="avatar" id="avatar"></span></button>
+      <div class="menu" id="menu" hidden><p id="infoPerfil"></p><button id="btnClave">Cambiar mi contraseña</button><button id="btnSalir">Cerrar sesión</button></div>
+    </div>
+  </nav>
+  <main id="main"></main>
+
+  <!-- ===== Leccion ===== -->
+  <section id="leccion" hidden>
+    <div>
+      <button class="volver" id="pAtras">&larr; Volver al inicio</button>
+      <div class="repro" id="repro">
+        <video id="vid" playsinline controlslist="nodownload" disablepictureinpicture></video>
+        <button class="lado izq" id="pPrev" aria-label="Clase anterior">‹</button>
+        <button class="lado der" id="pNext" aria-label="Clase siguiente">›</button>
+        <button class="gran-play" id="granPlay" aria-label="Reproducir"><svg class="i" style="width:38px;height:38px"><use href="#i-play"/></svg></button>
+        <div class="controles">
+          <div class="linea" id="linea" aria-label="Progreso del video"><i class="lv" id="lVisto"></i><i class="la" id="lAvance"></i></div>
+          <div class="fila-ctl">
+            <button id="cPlay" aria-label="Reproducir o pausar"><svg class="i"><use href="#i-play"/></svg></button>
+            <button id="cAtras" aria-label="Retroceder 10 segundos"><svg class="i"><use href="#i-atras"/></svg></button>
+            <button id="cAdelante" aria-label="Adelantar 10 segundos"><svg class="i"><use href="#i-adelante"/></svg></button>
+            <button id="cMute" aria-label="Silenciar"><svg class="i"><use href="#i-vol"/></svg></button>
+            <input type="range" id="cVol" min="0" max="1" step="0.05" value="1" aria-label="Volumen">
+            <span class="tiempo" id="cTiempo">0:00 / 0:00</span>
+            <span class="sp"></span>
+            <button id="cVel" class="vel" aria-label="Velocidad de reproducción">1x</button>
+            <button id="cCC" aria-label="Subtítulos" aria-pressed="false"><svg class="i"><use href="#i-cc"/></svg></button>
+            <button id="cFull" aria-label="Pantalla completa"><svg class="i"><use href="#i-full"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="lec-head"><div><small id="pNum"></small><h1 id="pTitulo"></h1></div><button class="btn blanco" id="pQuiz" hidden>Presentar evaluación</button></div>
+      <div class="tabs" role="tablist" id="lecTabs"><button role="tab" aria-selected="true" data-p="desc">Descripción</button><button role="tab" aria-selected="false" data-p="qa">Preguntas y respuestas</button><button role="tab" aria-selected="false" data-p="notas">Notas</button><button role="tab" aria-selected="false" data-p="anun">Anuncios</button><button role="tab" aria-selected="false" data-p="trans">Transcripción</button></div>
+      <div class="panel" id="pDesc" data-panel="desc"></div>
+      <div class="panel" data-panel="qa" hidden>
+        <div class="barra-panel"><input id="qaBuscar" type="search" placeholder="Buscar preguntas…" aria-label="Buscar preguntas">
+          <select id="qaFiltro" aria-label="Filtrar preguntas"><option value="esta">Esta clase</option><option value="todas">Todas las clases</option></select>
+          <button class="btn azul" id="qaNueva">Hacer una pregunta</button></div>
+        <form id="fPregunta" class="caja-form" hidden><label>Título o resumen<input name="titulo" required maxlength="150"></label><label>Detalle<textarea name="texto" required maxlength="2000"></textarea></label>
+          <div class="mbotones"><button type="button" class="btn borde" id="qaCancelar">Cancelar</button><button class="btn azul" style="width:auto">Publicar</button></div></form>
+        <div id="qaLista"></div>
+      </div>
+      <div class="panel" data-panel="notas" hidden>
+        <form id="fNota" class="barra-panel"><input name="texto" required maxlength="1000" placeholder="Crear una nueva nota en 0:00" aria-label="Nueva nota"><button class="btn azul">+ Guardar</button></form>
+        <div class="barra-panel"><select id="notasFiltro" aria-label="Filtrar notas"><option value="esta">Esta clase</option><option value="todas">Todas las clases</option></select></div>
+        <div id="notasLista"></div>
+      </div>
+      <div class="panel" data-panel="anun" hidden><div id="anunLista"></div></div>
+      <div class="panel" data-panel="trans" hidden><div class="transcripcion" id="transLista"></div></div>
+    </div>
+    <aside class="temario"><header><b id="tTitulo"></b><div class="prog"><span><i id="tBarra"></i></span><small id="tCuenta"></small></div></header><ol id="temario"></ol></aside>
+  </section>
+  <footer>
+    <div class="logo-nieto" role="img" aria-label="Gas Express Nieto"></div>
+    <span>© <span id="anio"></span> Gas Express Nieto · Capacitame — Uso exclusivo del personal</span>
+  </footer>
+</div>
+
+<!-- ===== Evaluacion ===== -->
+<div class="modal" id="quiz" hidden role="dialog" aria-modal="true" aria-labelledby="qTitulo">
+  <div class="mcaja">
+    <h2 id="qTitulo">Evaluación</h2>
+    <p id="qSub"></p>
+    <form id="qForm"></form>
+  </div>
+</div>
+
+<!-- ===== Gestion de usuario (admin) ===== -->
+<div class="modal" id="gestion" hidden role="dialog" aria-modal="true" aria-labelledby="gTitulo">
+  <div class="mcaja" style="width:min(480px,100%)">
+    <h2 id="gTitulo"></h2>
+    <p id="gSub"></p>
+    <form id="gForm"></form>
+  </div>
+</div>
+
+<div id="toast" hidden role="status"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></symbol>
+  <symbol id="i-adelante" viewBox="0 0 24 24"><path transform="matrix(-1 0 0 1 24 0)" d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/><text x="12" y="16.5" font-size="7" font-weight="700" text-anchor="middle" font-family="sans-serif">10</text></symbol>
+  <symbol id="i-atras" viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/><text x="12" y="16.5" font-size="7" font-weight="700" text-anchor="middle" font-family="sans-serif">10</text></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm17.6.4L19.2 8 17 10.2 14.8 8l-1.4 1.4 2.2 2.2-2.2 2.2 1.4 1.4 2.2-2.2 2.2 2.2 1.4-1.4-2.2-2.2z"/></symbol>
+  <symbol id="i-cc" viewBox="0 0 24 24"><path d="M19 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm-8 7H9.5v-.5h-2v3h2V13H11v1a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1zm7 0h-1.5v-.5h-2v3h2V13H18v1a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1z"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></symbol>
+</svg>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mmss = t => `${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,"0")}`;
+let D = null, cur = null, maxV = 0, ultGuardado = 0;
+
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.hidden=false; clearTimeout(t._t); t._t=setTimeout(()=>t.hidden=true,3500); }
+
+async function api(ruta, body){
+  const r = await fetch("api/"+ruta, {method: body ? "POST" : "GET", headers: {"Content-Type":"application/json"}, body: body && JSON.stringify(body)});
+  const j = await r.json().catch(() => ({error: "Error de conexión con el servidor"}));
+  if (r.status === 401 && D){ cerrarSesion(false); }
+  if (!r.ok) throw new Error(j.error || "Error");
+  return j;
+}
+
+/* ---------- acceso ---------- */
+document.querySelectorAll("#auth .tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#auth .tabs button").forEach(x => x.setAttribute("aria-selected", x === b));
+  $("#fLogin").hidden = b.dataset.tab !== "login";
+  $("#fRegistro").hidden = b.dataset.tab !== "registro";
+  $("#fRecuperar").hidden = true;
+});
+for (const [id, ruta] of [["#fLogin","login"],["#fRegistro","registro"]]){
+  $(id).onsubmit = async e => {
+    e.preventDefault();
+    const f = e.target, err = f.querySelector(".error"), btn = f.querySelector("button");
+    err.textContent = ""; btn.disabled = true;
+    try {
+      await api(ruta, Object.fromEntries(new FormData(f)));
+      f.reset(); await cargar();
+    } catch(ex){ err.textContent = ex.message; }
+    btn.disabled = false;
+  };
+}
+
+function cerrarSesion(avisar = true){
+  if (avisar) api("salir", {}).catch(()=>{});
+  if (cur != null){ guardar(); cur = null; vid.pause(); }
+  D = null; $("#leccion").hidden = true; $("#main").hidden = false; document.body.classList.remove("modo-admin");
+  $("#app").hidden = true; $("#auth").hidden = false; $("#menu").hidden = true;
+  pintarMuro();
+}
+$("#btnSalir").onclick = () => cerrarSesion();
+$("#olvide").onclick = () => { $("#fLogin").hidden = true; $("#fRecuperar").hidden = false; $("#fRecuperar").usuario.value = $("#fLogin").usuario.value; $("#fRecuperar").usuario.focus(); };
+$("#volverLogin").onclick = () => { $("#fRecuperar").hidden = true; $("#fLogin").hidden = false; };
+$("#fRecuperar").onsubmit = async e => {
+  e.preventDefault(); const f = e.target, msg = f.querySelector(".error");
+  try { await api("recuperar", {usuario: f.usuario.value}); } catch(ex){ msg.className = "error"; return msg.textContent = ex.message; }
+  msg.className = "error ok"; msg.textContent = "Listo. Se avisó al administrador; él te dará una nueva contraseña."; f.reset();
+};
+$("#btnClave").onclick = () => {
+  $("#menu").hidden = true; const f = $("#gForm"); f.dataset.accion = "propia";
+  $("#gTitulo").textContent = "Cambiar mi contraseña"; $("#gSub").textContent = D.usuario.nombre;
+  f.innerHTML = `<label>Contraseña actual<input name="actual" type="password" required autocomplete="current-password"></label>
+    <label>Nueva contraseña<input name="nueva" type="password" required minlength="6" autocomplete="new-password"></label>
+    <label>Repite la nueva contraseña<input name="repite" type="password" required minlength="6" autocomplete="new-password"></label>
+    <p class="error"></p><div class="mbotones"><button type="button" class="btn borde" data-g="cerrar">Cancelar</button><button class="btn azul" style="width:auto">Guardar</button></div>`;
+  $("#gestion").hidden = false; f.actual.focus();
+};
+$("#btnPerfil").onclick = () => { const m=$("#menu"); m.hidden=!m.hidden; $("#btnPerfil").setAttribute("aria-expanded", !m.hidden); };
+document.addEventListener("click", e => { if (!e.target.closest(".perfil")) $("#menu").hidden = true; });
+addEventListener("scroll", () => $("#nav").classList.toggle("solida", scrollY > 10));
+$("#anio").textContent = new Date().getFullYear();
+
+async function cargar(){
+  try { D = await api("yo"); } catch { return cerrarSesion(false); }
+  const u = D.usuario;
+  $("#auth").hidden = true; $("#app").hidden = false;
+  $("#nomPerfil").textContent = u.nombre.split(" ")[0];
+  $("#avatar").textContent = u.nombre.split(" ").slice(0,2).map(p => p[0]).join("").toUpperCase();
+  $("#infoPerfil").innerHTML = `${esc(u.nombre)}${u.usuario ? ` · @${esc(u.usuario)}` : ""}<br>No. ${esc(u.empleado)} · ${esc(u.puesto)}${u.empresa ? `<br>${esc(u.empresa)}` : ""}`;
+  $("#links").innerHTML = u.rol === "jefe"
+    ? `<a href="#" data-v="usuarios" class="activo">👥 <span>Personal de ${esc(u.sucursal)}</span></a>`
+    : u.rol === "admin"
+    ? `<a href="#" data-v="usuarios" class="activo">👥 <span>Usuarios</span></a><a href="#" data-v="jefes">🧑‍💼 <span>Jefes de planta</span></a><a href="#" data-v="preguntas">💬 <span>Preguntas</span></a><a href="#" data-v="anuncios">📢 <span>Anuncios</span></a>`
+    : `<a href="#" class="activo">🏠 <span>Inicio</span></a>`;
+  document.body.classList.toggle("modo-admin", u.rol !== "usuario");
+  u.rol !== "usuario" ? renderAdmin() : renderInicio();
+}
+
+/* ---------- usuario: inicio ---------- */
+const videos = () => D.curso.videos;
+// videos agrupados por bloque (curso.json "bloques"); sin bloques, una sola fila
+function grupos(){
+  const conIndice = videos().map((v, i) => [v, i]), bl = D.curso.bloques;
+  if (!bl?.length) return [{titulo: "Tu ruta de capacitación", items: conIndice}];
+  return bl.map(b => ({titulo: b.titulo, items: conIndice.filter(([v]) => b.videos.includes(v.id))})).filter(g => g.items.length);
+}
+const bloqueDe = v => (D.curso.bloques || []).find(b => b.videos.includes(v.id));
+// "Bloque 1 · ... · Video 3 de 11" (sin bloques: posicion en todo el curso)
+const ubicacion = (v, i) => { const b = bloqueDe(v);
+  return b ? `${b.titulo} · Video ${b.videos.indexOf(v.id) + 1} de ${b.videos.length}` : `${D.curso.titulo} · Video ${i + 1} de ${videos().length}`; };
+const prog = v => (D.progreso[v.id] ||= {});
+let bloqueAbierto = null;  // indice en grupos() del bloque que el usuario esta viendo en el inicio
+const bloqueado = i => i > 0 && !prog(videos()[i-1]).aprobado;
+
+function renderInicio(){
+  const vs = videos(), n = vs.findIndex(v => !prog(v).aprobado), u = D.usuario;
+  const vistos = vs.filter(v => prog(v).visto).length, aprob = vs.filter(v => prog(v).aprobado).length;
+  let hero;
+  if (n === -1){
+    hero = `<small>Curso completado</small><h1>¡Felicidades, ${esc(u.nombre.split(" ")[0])}!</h1>
+      <p>Terminaste todos los videos y aprobaste todas las evaluaciones de <b>${esc(D.curso.titulo)}</b>.</p>
+      <div class="acciones"><button class="btn borde" data-ver="0">↺ Ver de nuevo</button></div>`;
+  } else {
+    const v = vs[n], p = prog(v);
+    const [txt, acc] = p.visto ? ["Presentar evaluación", `data-quiz="${n}"`] : p.posicion > 2 ? [`Continuar · ${mmss(p.posicion)}`, `data-ver="${n}"`] : ["Comenzar", `data-ver="${n}"`];
+    hero = `<small>${esc(ubicacion(v, n))}</small><h1>${esc(v.titulo)}</h1><p>${esc(v.descripcion)}</p>
+      <div class="acciones"><button class="btn blanco" ${acc}>▶ ${txt}</button></div>`;
+  }
+  // fondo del hero = portada (o un cuadro) del video en turno, como el banner de Disney+
+  const hv = vs[n === -1 ? 0 : n];
+  const fondo = !hv ? "" : hv.portada ? `<img class="fondo" src="${esc(hv.portada)}" alt="">` : `<video class="fondo" src="${esc(hv.archivo)}#t=5" preload="metadata" muted></video>`;
+  const tarjeta = (v, i, n = i) => {  // n: numero que se muestra (dentro del bloque)
+    const p = prog(v), lock = bloqueado(i), pct = p.visto ? 100 : p.duracion ? Math.min(100, p.max_visto / p.duracion * 100) : 0;
+    const estado = lock ? `<span class="estado">🔒 Bloqueado</span>`
+      : p.aprobado ? `<span class="estado ok">✓ Aprobado ${p.calificacion}/${v.preguntas.length}</span>`
+      : p.visto ? `<span class="estado eval">Evaluación pendiente</span>`
+      : pct ? `<span class="estado">En curso</span>` : `<span class="estado">Nuevo</span>`;
+    const img = v.portada ? `<img src="${esc(v.portada)}" alt="" loading="lazy">` : `<video src="${esc(v.archivo)}#t=5" preload="metadata" muted></video>`;
+    return `<button class="tarjeta${lock ? " bloqueada" : ""}" data-ver="${i}" aria-label="${esc(v.titulo)}">${img}<span class="sombra"></span>
+      <span class="num">${String(n+1).padStart(2,"0")}</span>${estado}
+      <span class="info"><b>${esc(v.titulo)}</b><small>${esc(v.duracionTexto || "")}</small></span>
+      ${pct && !p.aprobado ? `<span class="barra"><i style="width:${pct}%"></i></span>` : ""}</button>`;
+  };
+  const gs = grupos(), hechos = g => g.items.filter(([v]) => prog(v).aprobado).length;
+  const tarjetaBloque = (g, k) => {
+    const [kicker, nombre] = g.titulo.includes(" · ") ? g.titulo.split(" · ") : ["", g.titulo];
+    const ok = hechos(g), total = g.items.length, lock = bloqueado(g.items[0][1]);
+    const min = Math.round(g.items.reduce((t, [v]) => t + (v.segundos || 0), 0) / 60);
+    const sigue = g.items.find(([v]) => !prog(v).aprobado) || g.items[0], tapa = sigue[0].portada || g.items[0][0].portada;
+    const estado = lock ? `<span class="estado">🔒 Bloqueado</span>` : ok === total ? `<span class="estado ok">✓ Completado</span>`
+      : ok ? `<span class="estado">En curso</span>` : `<span class="estado">Nuevo</span>`;
+    return `<button class="tarjeta bloque${lock ? " bloqueada" : ""}" data-bloque="${k}" aria-label="${esc(g.titulo)}">${tapa ? `<img src="${esc(tapa)}" alt="" loading="lazy">` : ""}<span class="sombra"></span>
+      ${estado}<span class="info">${kicker ? `<small class="kicker">${esc(kicker)}</small>` : ""}<b>${esc(nombre)}</b>
+      <small>${total} ${total === 1 ? "video" : "videos"}${min ? ` · ${min} min` : ""} · ${ok}/${total} aprobados</small></span>
+      ${ok && ok < total ? `<span class="barra"><i style="width:${ok / total * 100}%"></i></span>` : ""}</button>`;
+  };
+  const g = bloqueAbierto != null && gs[bloqueAbierto];
+  const filas = !D.curso.bloques?.length ? `<h2 class="fila">Tu ruta de capacitación</h2><div class="tarjetas">${gs[0].items.map(([v, i]) => tarjeta(v, i)).join("")}</div>`
+    : g ? `<div class="volver-bloques"><button class="btn borde" data-volver>← Bloques</button><h2 class="fila">${esc(g.titulo)}<span class="fila-avance">${hechos(g)}/${g.items.length}</span></h2></div>
+      <div class="tarjetas">${g.items.map(([v, i], n) => tarjeta(v, i, n)).join("")}</div>`
+    : `<h2 class="fila">Tu ruta de capacitación</h2><div class="tarjetas">${gs.map(tarjetaBloque).join("")}</div>`;
+  api("anuncios").then(L => { if (L[0] && $("#avisoInicio")) $("#avisoInicio").outerHTML = `<div class="aviso">📢 <span><b>${esc(L[0].titulo)}</b> — ${esc(L[0].texto.length > 160 ? L[0].texto.slice(0, 160) + "…" : L[0].texto)}</span></div>`; }).catch(() => {});
+  $("#main").innerHTML = `
+    <div class="saludo"><span class="avatar">${esc(ini(u.nombre))}</span><div><h2>Hola de nuevo, ${esc(u.nombre.split(" ")[0])}</h2><small>${esc([u.empresa, u.puesto].filter(Boolean).join(" · "))}</small></div></div>
+    ${avisoLimite(vs.length, aprob)}
+    <div id="avisoInicio"></div>
+    <section class="hero"><img class="emblema" src="assets/emblema.png" alt="">${fondo}<div class="texto">${hero}</div></section>
+    <div class="mosaicos">
+      <div class="mosaico"><b>${vs.length}</b><span>Videos del curso</span></div>
+      <div class="mosaico"><b>${vistos}</b><span>Videos vistos</span></div>
+      <div class="mosaico"><b>${aprob}</b><span>Evaluaciones aprobadas</span></div>
+      <div class="mosaico"><b>${vs.length ? Math.round(aprob / vs.length * 100) : 0}%</b><span>Avance total</span></div>
+    </div>
+    ${filas}`;
+}
+
+$("#main").addEventListener("click", e => {
+  const b = e.target.closest("[data-ver],[data-quiz],[data-bloque],[data-volver]");
+  if (!b || !D || D.usuario.rol !== "usuario") return;
+  if (b.dataset.bloque || b.hasAttribute("data-volver")){
+    bloqueAbierto = b.dataset.bloque ? +b.dataset.bloque : null;
+    renderInicio();
+    return (bloqueAbierto == null ? $("#main") : $(".volver-bloques")).scrollIntoView({behavior: "smooth"});
+  }
+  if (b.dataset.quiz) return abrirQuiz(+b.dataset.quiz);
+  const i = +b.dataset.ver;
+  if (bloqueado(i)) return toast("Primero aprueba la evaluación del video anterior");
+  abrirVideo(i);
+});
+
+/* ---------- fondo del acceso: muro de "posters" como Disney+ ---------- */
+async function pintarMuro(){
+  if ($("#muro").childElementCount) return;
+  const temas = await fetch("api/portadas").then(r => r.json()).catch(() => []);
+  if (!temas.length) temas.push({titulo: "Capacitame"});
+  $("#muro").innerHTML = Array.from({length: 5}, (_, f) => {
+    const h = Array.from({length: 9}, (_, k) => { const t = temas[(k + f * 2) % temas.length], c = (k + f * 4) % 6;
+      return `<div class="poster c${c}"${t.portada ? ` style="background-image:linear-gradient(transparent 40%,rgba(0,0,0,.75)),url('${esc(t.portada)}')"` : ""}>${esc(t.titulo)}</div>`; }).join("");
+    return `<div class="fila">${h}${h}</div>`;  // contenido doble para que el desplazamiento no tenga cortes
+  }).join("");
+}
+
+/* ---------- leccion ---------- */
+const vid = $("#vid"), repro = $("#repro");
+const icono = (b, n) => b.querySelector("use").setAttribute("href", "#i-" + n);
+const alternar = () => vid.paused ? vid.play().catch(()=>{}) : vid.pause();
+
+function abrirVideo(i){
+  if (cur != null && cur !== i) guardar();
+  cur = i; const vs = videos(), v = vs[i], p = prog(v);
+  maxV = p.visto ? Infinity : (p.max_visto || 0);
+  $("#pNum").textContent = ubicacion(v, i);
+  $("#pTitulo").textContent = v.titulo;
+  $("#pQuiz").hidden = !(p.visto && !p.aprobado);
+  $("#pDesc").innerHTML = `<p>${esc(v.descripcion)}</p>` + (v.resumen?.length ? `<h3>Lo que aprenderás</h3><ul class="aprende">${v.resumen.map(r => `<li>${esc(r)}</li>`).join("")}</ul>` : "");
+  vid.querySelectorAll("track").forEach(t => t.remove());
+  $("#transLista").innerHTML = `<p class="vacio">Este video todavía no tiene transcripción.</p>`;
+  $("#cCC").hidden = !v.transcripcion;
+  if (v.transcripcion){
+    const t = Object.assign(document.createElement("track"), {kind: "subtitles", srclang: "es", label: "Español", src: v.transcripcion});
+    t.onload = () => pintarTranscripcion(t.track);
+    vid.append(t);
+    t.track.mode = $("#cCC").getAttribute("aria-pressed") === "true" ? "showing" : "hidden";
+  }
+  vid.src = v.archivo;
+  vid.onloadedmetadata = () => {
+    if (p.posicion > 2 && p.posicion < vid.duration - 3){ vid.currentTime = p.posicion; toast(`Reanudando desde ${mmss(p.posicion)}`); }
+    pintarControles(); vid.play().catch(()=>{});
+  };
+  vid.onerror = () => toast("No se encontró el archivo de video: " + v.archivo);
+  pintarTemario(); pintarControles();
+  $("#pPrev").hidden = i === 0; $("#pNext").hidden = i === vs.length - 1;
+  $("#main").hidden = true; $("#leccion").hidden = false; scrollTo(0, 0);
+  $("#lecTabs [aria-selected=true]").click();  // refresca la pestana abierta para la nueva clase
+}
+function guardar(visto = false){
+  if (cur == null) return Promise.resolve();
+  const v = videos()[cur], p = prog(v);
+  Object.assign(p, {posicion: vid.currentTime, duracion: vid.duration || p.duracion || 0, max_visto: Math.max(p.max_visto || 0, Math.min(maxV, vid.currentTime))});
+  if (visto) p.visto = 1;
+  ultGuardado = Date.now();
+  return api("progreso", {video: v.id, posicion: p.posicion, max_visto: p.max_visto, duracion: p.duracion, visto}).catch(ex => toast(ex.message));
+}
+function cerrarVideo(){
+  if (D.curso.bloques?.length) bloqueAbierto = grupos().findIndex(g => g.items.some(([, i]) => i === cur));
+  guardar(); cur = null; vid.pause(); vid.removeAttribute("src"); vid.load();
+  $("#leccion").hidden = true; $("#main").hidden = false;
+  renderInicio(); scrollTo(0, 0);
+}
+function pintarTemario(){
+  const vs = videos(), aprob = vs.filter(v => prog(v).aprobado).length;
+  $("#tTitulo").textContent = "Contenido del curso";
+  $("#tBarra").style.width = (vs.length ? aprob / vs.length * 100 : 0) + "%";
+  $("#tCuenta").textContent = `${aprob}/${vs.length}`;
+  $("#temario").innerHTML = grupos().map(g => (D.curso.bloques?.length ? `<li class="bloque-t">${esc(g.titulo)}</li>` : "") + g.items.map(([v, i]) => { const p = prog(v), lock = bloqueado(i);
+    return `<li><button data-ver="${i}" class="${i === cur ? "actual" : ""}"${lock ? ' aria-disabled="true"' : ""}>
+      <span class="ico${p.aprobado ? " ok" : ""}">${p.aprobado ? "✓" : lock ? "🔒" : i + 1}</span>
+      <span><b>${esc(v.titulo)}</b><small>${esc(v.duracionTexto || "")}${p.visto && !p.aprobado ? " · Evaluación pendiente" : ""}</small></span></button></li>`; }).join("")).join("");
+}
+function pintarTranscripcion(tr){
+  $("#transLista").innerHTML = [...tr.cues].map(c => `<button data-t="${c.startTime}"><time>${mmss(c.startTime)}</time><span>${esc(c.text)}</span></button>`).join("") || `<p class="vacio">Transcripción vacía.</p>`;
+  tr.oncuechange = () => {
+    const c = tr.activeCues[0], lista = $("#transLista"); if (!c) return;
+    lista.querySelector(".activa")?.classList.remove("activa");
+    const b = lista.querySelector(`[data-t="${c.startTime}"]`); if (!b) return;
+    b.classList.add("activa"); lista.scrollTop = b.offsetTop - 60;
+  };
+}
+function pintarControles(){
+  const d = vid.duration || 0;
+  $("#lAvance").style.width = d ? vid.currentTime / d * 100 + "%" : 0;
+  $("#lVisto").style.width = d ? Math.min(maxV, d) / d * 100 + "%" : 0;
+  $("#cTiempo").textContent = `${mmss(vid.currentTime || 0)} / ${mmss(d)}`;
+}
+
+vid.ontimeupdate = () => {
+  if (!vid.seeking && vid.currentTime <= maxV + 2) maxV = Math.max(maxV, vid.currentTime);
+  pintarControles();
+  if (Date.now() - ultGuardado > 10000) guardar();
+};
+// no permite adelantar mas alla de lo ya visto (hasta terminar el video una vez)
+vid.onseeking = () => { if (vid.currentTime > maxV + 1){ vid.currentTime = maxV; toast("Aún no puedes adelantar: termina de ver el video"); } };
+vid.onplay = () => { icono($("#cPlay"), "pausa"); $("#granPlay").hidden = true; };
+vid.onpause = () => { icono($("#cPlay"), "play"); $("#granPlay").hidden = false; repro.classList.remove("quieto"); if (!vid.ended) guardar(); };
+vid.onended = async () => {
+  maxV = Infinity;
+  const r = await guardar(true);
+  if (!r?.visto){  // el servidor solo lo da por visto si paso el tiempo real del video
+    prog(videos()[cur]).visto = 0;
+    return toast("Aún no cuenta como visto: hay que ver el video completo (se permite hasta 2x de velocidad).");
+  }
+  pintarTemario(); abrirQuiz(cur);
+};
+vid.onvolumechange = () => { icono($("#cMute"), vid.muted || !vid.volume ? "mute" : "vol"); $("#cVol").value = vid.muted ? 0 : vid.volume; };
+vid.onclick = alternar;
+$("#granPlay").onclick = alternar;
+$("#cPlay").onclick = alternar;
+$("#cAtras").onclick = () => { vid.currentTime = Math.max(0, vid.currentTime - 10); };
+$("#linea").onclick = e => { const r = e.currentTarget.getBoundingClientRect(); vid.currentTime = (e.clientX - r.left) / r.width * (vid.duration || 0); };
+$("#cVol").oninput = e => { vid.volume = +e.target.value; vid.muted = !vid.volume; };
+$("#cMute").onclick = () => { vid.muted = !vid.muted; if (!vid.muted && !vid.volume) vid.volume = 1; };
+$("#cCC").onclick = () => {
+  const b = $("#cCC"), on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on);
+  if (vid.textTracks[0]) vid.textTracks[0].mode = on ? "showing" : "hidden";
+};
+// iPhone no permite pantalla completa en un div: usa la del video nativo
+$("#cFull").onclick = () => document.fullscreenElement ? document.exitFullscreen() : repro.requestFullscreen ? repro.requestFullscreen() : vid.webkitEnterFullscreen?.();
+let quietoT; repro.onmousemove = () => { repro.classList.remove("quieto"); clearTimeout(quietoT); if (!vid.paused) quietoT = setTimeout(() => repro.classList.add("quieto"), 2500); };
+$("#transLista").onclick = e => { const b = e.target.closest("[data-t]"); if (b) vid.currentTime = +b.dataset.t; };
+$("#lecTabs").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  $("#lecTabs").querySelectorAll("button").forEach(x => x.setAttribute("aria-selected", x === b));
+  $("#leccion").querySelectorAll("[data-panel]").forEach(x => x.hidden = x.dataset.panel !== b.dataset.p);
+  ({qa: pintarQALeccion, notas: pintarNotas, anun: pintarAnunciosLeccion})[b.dataset.p]?.();
+};
+$("#cAdelante").onclick = () => { vid.currentTime += 10; };
+const VEL = [1, 1.25, 1.5, 1.75, 2, 0.75];
+$("#cVel").onclick = () => { vid.defaultPlaybackRate = vid.playbackRate = VEL[(VEL.indexOf(vid.playbackRate) + 1) % VEL.length]; $("#cVel").textContent = vid.playbackRate + "x"; };
+$("#pPrev").onclick = () => abrirVideo(cur - 1);
+$("#pNext").onclick = () => bloqueado(cur + 1) ? toast("Primero aprueba la evaluación de esta clase") : abrirVideo(cur + 1);
+$("#temario").onclick = e => {
+  const b = e.target.closest("[data-ver]"); if (!b) return; const i = +b.dataset.ver;
+  if (bloqueado(i)) return toast("Primero aprueba la evaluación del video anterior");
+  if (i !== cur) abrirVideo(i);
+};
+$("#pAtras").onclick = cerrarVideo;
+$("#pQuiz").onclick = () => { vid.pause(); abrirQuiz(cur); };
+// atajos tipo YouTube/Udemy: espacio o K, flechas, M, F
+addEventListener("keydown", e => {
+  if (e.key === "Escape" && !$("#gestion").hidden) return $("#gestion").hidden = true;
+  if (e.key === "Escape" && !$("#quiz").hidden) return cerrarQuiz();
+  if ($("#leccion").hidden || !$("#quiz").hidden || e.target.closest("input,select,textarea,button")) return;
+  const f = {" ": alternar, k: alternar, b: () => { $('#lecTabs [data-p="notas"]').click(); $("#fNota").texto.focus(); }, m: () => $("#cMute").click(), f: () => $("#cFull").click(),
+    ArrowLeft: () => vid.currentTime = Math.max(0, vid.currentTime - 5), ArrowRight: () => vid.currentTime += 5,
+    ArrowUp: () => vid.volume = Math.min(1, vid.volume + .1), ArrowDown: () => vid.volume = Math.max(0, vid.volume - .1)}[e.key];
+  if (f){ e.preventDefault(); f(); }
+});
+
+/* ---------- evaluacion ---------- */
+let qi = null;
+function abrirQuiz(i){
+  qi = i; const v = videos()[i];
+  $("#qTitulo").textContent = "Evaluación · " + v.titulo;
+  $("#qSub").textContent = `Responde las ${v.preguntas.length} preguntas. Necesitas ${D.curso.aprobar} aciertos para aprobar y desbloquear el siguiente video.`;
+  $("#qForm").innerHTML = v.preguntas.map((q, n) => `<fieldset><legend>${n+1}. ${esc(q.p)}</legend>
+    ${q.o.map((o, k) => `<label><input type="radio" name="q${n}" value="${k}" required> ${esc(o)}</label>`).join("")}</fieldset>`).join("")
+    + `<div class="mbotones"><button type="button" class="btn borde" data-q="cerrar">Volver</button><button class="btn blanco">Calificar</button></div>`;
+  $("#quiz").hidden = false; $("#quiz").scrollTop = 0;
+  $("#qForm input").focus();
+}
+function cerrarQuiz(){ $("#quiz").hidden = true; if ($("#leccion").hidden) renderInicio(); else { $("#pQuiz").hidden = !!prog(videos()[cur]).aprobado; pintarTemario(); } }
+$("#qForm").onsubmit = async e => {
+  e.preventDefault();
+  const v = videos()[qi], f = new FormData(e.target);
+  const respuestas = v.preguntas.map((_, n) => +f.get("q"+n));
+  let r; try { r = await api("quiz", {video: v.id, respuestas}); } catch(ex){ return toast(ex.message); }
+  // al reprobar el servidor no dice cuales fallo; solo al aprobar se marcan
+  e.target.querySelectorAll("fieldset").forEach((fs, n) => { if (r.correctas) fs.className = r.correctas[n] ? "bien" : "mal"; fs.disabled = true; });
+  const p = prog(v), ultimo = qi === videos().length - 1;
+  if (r.aprobado){ p.aprobado = 1; p.calificacion = Math.max(p.calificacion || 0, r.nota); }
+  if (r.repetir){ Object.assign(p, {visto: 0, max_visto: 0, posicion: 0}); if (qi === cur) maxV = 0; }
+  e.target.querySelector(".mbotones").outerHTML = `<div class="resultado">${r.aprobado ? "🎉 ¡Aprobado!" : "Aún no apruebas."} Obtuviste <b>${r.nota} de ${r.total}</b>${r.aprobado ? "" : ` — necesitas ${D.curso.aprobar}.`}${r.repetir ? "<br>Llevas 3 intentos: vuelve a ver el video completo para intentarlo de nuevo." : ""}</div>
+    <div class="mbotones">${r.aprobado
+      ? `<button type="button" class="btn blanco" data-q="${ultimo ? "fin" : "sig"}">${ultimo ? "Finalizar curso" : "Siguiente video ▶"}</button>`
+      : `<button type="button" class="btn ${r.repetir ? "blanco" : "borde"}" data-q="video">Volver a ver el video</button>${r.repetir ? "" : `<button type="button" class="btn blanco" data-q="otra">Reintentar</button>`}`}</div>`;
+  $("#quiz .mbotones").scrollIntoView({behavior: "smooth", block: "end"});
+};
+$("#qForm").onclick = e => {
+  const a = e.target.dataset.q; if (!a) return;
+  const i = qi;
+  if (a === "otra") return abrirQuiz(i);
+  $("#quiz").hidden = true;
+  if (!$("#leccion").hidden && (a === "sig" || a === "fin" || a === "video")){ guardar(); cur = null; vid.pause(); }
+  if (a === "sig") return abrirVideo(i + 1);
+  if (a === "video") return abrirVideo(i);
+  if (a === "fin") return cerrarVideo();
+  cerrarQuiz();
+};
+
+/* ---------- administrador ---------- */
+let A = null, filtro = "todos";
+const estadoU = u => u.total && u.aprobados === u.total ? "terminado" : Object.keys(u.detalle).length ? "progreso" : "sin";
+const ETQ = {terminado: `<span class="chip ok">Terminado</span>`, progreso: `<span class="chip medio">En progreso</span>`, sin: `<span class="chip">Sin iniciar</span>`};
+
+async function renderAdmin(){
+  refrescarPanel = renderAdmin;
+  try { A = await api("admin"); } catch(ex){ return toast(ex.message); }
+  const jefe = D.usuario.rol === "jefe", base = deLaPlanta();
+  const c = {todos: base.length, terminado: 0, progreso: 0, sin: 0};
+  base.forEach(u => c[estadoU(u)]++);
+  const sol = base.filter(u => u.solicitud), atrasados = base.filter(atrasado).length;
+  const m = (k, t) => `<button class="mosaico" data-f="${k}" aria-pressed="${filtro === k}"><b>${c[k]}</b><span>${t}</span></button>`;
+  $("#main").innerHTML = `
+    <div class="admin-head"><div><small>${jefe ? `Jefe de planta · ${esc(D.usuario.sucursal)}` : "Panel de administración"}</small><h1>Progreso del personal${jefe ? ` de ${esc(D.usuario.sucursal)}` : ""}</h1><p>${esc(D.curso.titulo)} · ${A.videos.length} videos</p></div>
+      ${jefe ? (A.fechaLimite ? `<div class="limite">Fecha límite: <b>${fechaTxt(A.fechaLimite)}</b>${atrasados ? ` · ${atrasados} atrasados` : ""}</div>` : "")
+        : `<div class="limite"><label>Fecha límite del curso<input type="date" id="fLimite" value="${esc(A.fechaLimite)}"></label><button class="btn borde" id="gLimite">Guardar</button>${atrasados ? `<span>${atrasados} atrasados</span>` : ""}</div>`}</div>
+    ${sol.length ? `<div class="aviso-sol"><span aria-hidden="true">🔑</span><div style="flex:1"><b>${sol.length} ${sol.length > 1 ? "personas pidieron" : "persona pidió"} restablecer su contraseña</b><ul>
+      ${sol.map(u => `<li><span>${esc(u.nombre)}${u.usuario ? ` · @${esc(u.usuario)}` : ""} · No. ${esc(u.empleado)} · ${esc(u.solicitud)}</span>
+        <button class="btn azul" data-acc="password" data-uid="${u.id}">Restablecer</button><button class="btn borde" data-acc="descartar" data-uid="${u.id}">Descartar</button></li>`).join("")}</ul></div></div>` : ""}
+    <div class="mosaicos">${m("todos","Registrados")}${m("terminado","Terminaron el curso")}${m("progreso","En progreso")}${m("sin","Sin iniciar")}</div>
+    <div class="barra-admin"><input id="buscar" type="search" placeholder="Buscar por nombre, usuario, empleado, empresa…" aria-label="Buscar">
+      ${jefe ? "" : `<select id="fPlanta" aria-label="Filtrar por sucursal/planta" style="width:auto;margin:0"><option value="">Todas las sucursales</option>${PLANTAS.map(p => `<option${p === filtroPlanta ? " selected" : ""}>${esc(p)}</option>`).join("")}</select>`}
+      <button class="btn borde" id="recargar">↻ Actualizar</button><button class="btn borde" id="excel">⬇ Descargar Excel</button></div>
+    <div class="tabla"><table><thead><tr><th>Empleado</th><th>Nombre</th><th>Empresa</th><th>Puesto</th><th>Sucursal/Planta</th><th>Registro</th><th>Avance</th><th>Promedio</th><th>Estado</th><th>Última actividad</th></tr></thead>
+      <tbody id="filas"></tbody></table></div>`;
+  $("#buscar").oninput = pintarFilas;
+  $("#recargar").onclick = renderAdmin;
+  $("#excel").onclick = descargarExcel;
+  if ($("#gLimite")) $("#gLimite").onclick = () => api("admin/ajustes", {fechaLimite: $("#fLimite").value}).then(() => { toast($("#fLimite").value ? "Fecha límite guardada" : "Fecha límite quitada"); renderAdmin(); }, ex => toast(ex.message));
+  if ($("#fPlanta")) $("#fPlanta").onchange = e => { filtroPlanta = e.target.value; renderAdmin(); };
+  $("#main").querySelectorAll("[data-f]").forEach(b => b.onclick = () => { filtro = b.dataset.f; renderAdmin(); });
+  pintarFilas();
+}
+function filasVisibles(){
+  const q = $("#buscar").value.toLowerCase();
+  return deLaPlanta().filter(u => (filtro === "todos" || estadoU(u) === filtro) && [u.nombre,u.usuario,u.empleado,u.empresa,u.sucursal,u.puesto].join(" ").toLowerCase().includes(q));
+}
+function pintarFilas(){
+  const lista = filasVisibles();
+  $("#filas").innerHTML = lista.length ? lista.map(u => `<tr class="u" data-id="${u.id}" tabindex="0" title="Clic para ver el detalle por video">
+      <td data-l="Empleado"><span class="chev">›</span>${esc(u.empleado)}</td><td data-l="Nombre" class="ancho"><b>${esc(u.nombre)}</b>${u.usuario ? `<small class="sub">@${esc(u.usuario)}</small>` : ""}${u.correo ? `<small class="sub">${esc(u.correo)}</small>` : ""}</td>
+      <td data-l="Empresa">${esc(u.empresa) || "—"}</td><td data-l="Puesto">${esc(u.puesto)}</td><td data-l="Sucursal/Planta">${esc(u.sucursal)}</td><td data-l="Registro">${esc(u.creado)}</td>
+      <td data-l="Avance" class="ancho"><div class="prog"><span><i style="width:${u.total ? u.aprobados / u.total * 100 : 0}%"></i></span>${u.aprobados}/${u.total}</div></td>
+      <td data-l="Promedio">${u.promedio ?? "—"}</td><td data-l="Estado">${ETQ[estadoU(u)]}${atrasado(u) ? '<br><span class="chip atrasado">⏰ Atrasado</span>' : ""}${u.solicitud ? '<br><span class="chip pide">🔑 Pide contraseña</span>' : ""}</td><td data-l="Última actividad">${esc(u.ultimo) || "—"}</td></tr>`).join("")
+    : `<tr><td colspan="10" class="vacio">No hay usuarios en esta vista.</td></tr>`;
+}
+$("#main").addEventListener("click", e => {
+  const acc = e.target.closest("[data-acc]");
+  if (acc){
+    const u = [...A.usuarios, ...A.jefes].find(x => x.id === +(acc.dataset.uid || acc.closest("tr").dataset.uid));
+    if (acc.dataset.acc === "descartar") return api("admin/usuario", {id: u.id, accion: "descartar"}).then(renderAdmin, ex => toast(ex.message));
+    return gestionar(acc.dataset.acc, u);
+  }
+  abrirDetalle(e.target.closest("tr.u"));
+});
+$("#main").addEventListener("keydown", e => { if (e.key === "Enter") abrirDetalle(e.target.closest("tr.u")); });
+function abrirDetalle(tr){
+  if (!tr) return;
+  if (tr.nextElementSibling?.classList.contains("detalle")){ tr.classList.remove("abierta"); return tr.nextElementSibling.remove(); }
+  const u = A.usuarios.find(x => x.id === +tr.dataset.id);
+  const li = A.videos.map((v, i) => { const d = u.detalle[v.id];
+    const [cls, t] = !d ? ["", "Pendiente"]
+      : d.aprobado ? ["ok", `✓ Aprobado ${d.calificacion}/5 · ${d.intentos} intento${d.intentos > 1 ? "s" : ""}`]
+      : d.visto ? ["medio", d.intentos ? `Reprobó evaluación (${d.calificacion}/5)` : "Visto · evaluación pendiente"]
+      : ["medio", d.avance != null ? `Viendo · ${d.avance}% del video` : "Viendo"];
+    return `<li><b>${i+1}. ${esc(v.titulo)}</b><span class="chip ${cls}">${t}</span></li>`; }).join("");
+  tr.classList.add("abierta");
+  tr.insertAdjacentHTML("afterend", `<tr class="detalle" data-uid="${u.id}"><td colspan="10"><ul>${li}</ul>
+    <div class="acciones-u">${D.usuario.rol === "jefe" ? "" : `<button class="btn borde" data-acc="editar">✎ Editar datos</button>`}<button class="btn borde" data-acc="password">🔑 Cambiar contraseña</button>${D.usuario.rol === "jefe" ? "" : `<button class="btn borde peligro" data-acc="eliminar">Eliminar usuario</button>`}</div></td></tr>`);
+}
+
+/* ---------- gestion de usuarios (solo admin; el servidor tambien lo valida) ---------- */
+function gestionar(accion, u){
+  const f = $("#gForm"), btns = txt => `<p class="error"></p><div class="mbotones"><button type="button" class="btn borde" data-g="cerrar">Cancelar</button><button class="btn ${accion === "eliminar" ? "rojo" : "azul"}" style="width:auto">${txt}</button></div>`;
+  f.dataset.accion = accion; f.dataset.id = u?.id || "";
+  $("#gSub").textContent = u ? `${u.nombre} · ${u.rol === "jefe" ? `Jefe de ${u.sucursal}` : `No. ${u.empleado}`}` : "";
+  if (accion === "editar"){
+    $("#gTitulo").textContent = "Editar datos";
+    f.innerHTML = [["nombre", "Nombre completo"], ["usuario", "Usuario (para iniciar sesión)"], ["empleado", "Número de empleado (también sirve para iniciar sesión)"], ["empresa", "Empresa"], ["puesto", "Puesto"], ["sucursal", "Sucursal/Planta"], ["correo", "Correo (opcional)"]]
+      .map(([k, t]) => k === "sucursal" ? `<label>${t}<select name="sucursal" required>${opcionesPlanta(u.sucursal)}</select></label>`
+        : `<label>${t}<input name="${k}" value="${esc(u[k])}"${k === "correo" ? ' type="email"' : " required"}></label>`).join("") + btns("Guardar cambios");
+  } else if (accion === "editar_jefe"){
+    $("#gTitulo").textContent = "Editar jefe de planta";
+    f.innerHTML = `<label>Nombre completo<input name="nombre" required value="${esc(u.nombre)}"></label>
+      <label>Usuario (para iniciar sesión)<input name="usuario" required autocapitalize="none" value="${esc(u.usuario)}"></label>
+      <label>Sucursal/Planta<select name="sucursal" required>${opcionesPlanta(u.sucursal)}</select></label>` + btns("Guardar cambios");
+  } else if (accion === "jefe"){
+    $("#gTitulo").textContent = "Nuevo jefe de planta";
+    $("#gSub").textContent = "Solo podrá ver y restablecer contraseñas del personal de su planta.";
+    f.innerHTML = `<label>Nombre completo<input name="nombre" required></label>
+      <label>Usuario (para iniciar sesión)<input name="usuario" required autocapitalize="none" pattern="[A-Za-z0-9._\\-]{3,30}" title="De 3 a 30 letras o números, sin espacios (se permiten . _ -)"></label>
+      <label>Sucursal/Planta<select name="sucursal" required>${opcionesPlanta("")}</select></label>
+      <label>Contraseña<span class="con-boton"><input name="password" required minlength="6" autocomplete="off"><button type="button" class="btn borde" data-g="generar">Generar</button></span></label>` + btns("Crear jefe");
+  } else if (accion === "password"){
+    $("#gTitulo").textContent = "Cambiar contraseña";
+    f.innerHTML = `<label>Nueva contraseña<span class="con-boton"><input name="password" required minlength="6" autocomplete="off"><button type="button" class="btn borde" data-g="generar">Generar</button></span></label>
+      <p class="nota">Se cerrarán sus sesiones abiertas. Al guardar te muestro la contraseña para que se la compartas.</p>` + btns("Guardar contraseña");
+  } else {
+    $("#gTitulo").textContent = "Eliminar usuario";
+    f.innerHTML = `<p>Se borrarán su cuenta y todo su progreso. Esta acción no se puede deshacer.</p>` + btns("Eliminar");
+  }
+  $("#gestion").hidden = false; (f.querySelector("input") || f.querySelector("button")).focus();
+}
+$("#gForm").onclick = e => {
+  const g = e.target.dataset.g;
+  if (g === "cerrar") $("#gestion").hidden = true;
+  if (g === "copiar"){
+    const b = e.target.closest(".clave"), txt = b.firstChild.textContent;
+    // navigator.clipboard solo existe en https/localhost; en la red local (http://IP) se usa execCommand
+    const copiar = navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.resolve((() => {
+      const t = Object.assign(document.createElement("textarea"), {value: txt}); document.body.append(t); t.select();
+      const ok = document.execCommand("copy"); t.remove(); if (!ok) throw 0; })());
+    copiar.then(() => { b.classList.add("copiada"); b.lastChild.textContent = "✓ ¡Copiada!"; }, () => toast("No se pudo copiar; selecciónala manualmente"));
+  }
+  if (g === "generar") $("#gForm").password.value = Array.from(crypto.getRandomValues(new Uint32Array(8)), n => "abcdefghjkmnpqrstuvwxyz23456789"[n % 31]).join("");
+};
+$("#gForm").onsubmit = async e => {
+  e.preventDefault();
+  const f = e.target, datos = Object.fromEntries(new FormData(f));
+  if (f.dataset.accion === "propia"){
+    if (datos.nueva !== datos.repite) return f.querySelector(".error").textContent = "Las contraseñas nuevas no coinciden";
+    try { await api("cambiar-password", datos); } catch(ex){ return f.querySelector(".error").textContent = ex.message; }
+    $("#gestion").hidden = true; return toast("Tu contraseña se cambió correctamente");
+  }
+  const nuevoJefe = f.dataset.accion === "jefe";
+  try { await (nuevoJefe ? api("admin/jefe", datos) : api("admin/usuario", {id: +f.dataset.id, accion: f.dataset.accion === "editar_jefe" ? "editar" : f.dataset.accion, ...datos})); }
+  catch(ex){ return f.querySelector(".error").textContent = ex.message; }
+  refrescarPanel();
+  if (f.dataset.accion === "password" || nuevoJefe){
+    f.innerHTML = `<p>${nuevoJefe ? `Jefe de ${esc(datos.sucursal)} creado. Usuario: <b>${esc(datos.usuario)}</b>. Su contraseña:` : "Contraseña actualizada. Compártela con el empleado:"}</p>
+      <button type="button" class="clave" data-g="copiar" title="Clic para copiar">${esc(datos.password)}<small data-g="copiar">📋 Clic para copiar</small></button>
+      <div class="mbotones"><button type="button" class="btn azul" style="width:auto" data-g="cerrar">Listo</button></div>`;
+    return;
+  }
+  $("#gestion").hidden = true;
+  toast(f.dataset.accion.startsWith("editar") ? "Datos actualizados" : "Usuario eliminado");
+}
+
+/* ---------- extras tipo Udemy: preguntas y respuestas, notas, anuncios ---------- */
+let QA = [], NOTAS = [], abiertas = new Set(), refrescarQA = () => {};
+const ini = n => String(n).split(/\s+/).slice(0, 2).map(p => p[0] || "").join("").toUpperCase();
+const claseDe = id => D.curso.videos.findIndex(v => v.id === id) + 1;
+
+function htmlQA(lista){
+  return lista.map(q => `<details class="qa" data-id="${q.id}"${abiertas.has(q.id) ? " open" : ""}>
+    <summary><span class="avatar mini">${esc(ini(q.autor))}</span><span class="qa-cuerpo"><b>${esc(q.titulo)}</b><span class="qa-txt">${esc(q.texto)}</span>
+      <small>${esc(q.autor)} · Clase ${claseDe(q.video) || "—"} · ${esc(q.creado)}</small></span><span class="qa-num" title="Respuestas">💬 ${q.respuestas.length}</span></summary>
+    <div class="qa-det"><p class="pre">${esc(q.texto)}</p>
+      ${q.respuestas.map(r => `<div class="resp"><span class="avatar mini">${esc(ini(r.autor))}</span><div><b>${esc(r.autor)}</b>${r.rol === "admin" ? ' <span class="chip ok">Instructor</span>' : ""} <small>· ${esc(r.creado)}</small><p class="pre">${esc(r.texto)}</p></div></div>`).join("")}
+      <form class="fResp" data-id="${q.id}"><textarea name="texto" required maxlength="2000" placeholder="Escribe una respuesta…" aria-label="Respuesta"></textarea><button class="btn azul">Responder</button></form>
+      ${q.uid === D.usuario.id || D.usuario.rol === "admin" ? `<button class="link-borrar" data-borrar-q="${q.id}">Eliminar pregunta</button>` : ""}
+    </div></details>`).join("") || `<p class="vacio">Aún no hay preguntas.</p>`;
+}
+async function pintarQALeccion(cargar = true){
+  refrescarQA = pintarQALeccion;
+  if (cargar) try { QA = await api("preguntas"); } catch(ex){ return toast(ex.message); }
+  const q = $("#qaBuscar").value.toLowerCase(), v = videos()[cur]?.id, todas = $("#qaFiltro").value === "todas";
+  $("#qaLista").innerHTML = htmlQA(QA.filter(x => (todas || x.video === v) && (x.titulo + " " + x.texto).toLowerCase().includes(q)));
+}
+$("#qaBuscar").oninput = () => pintarQALeccion(false);
+$("#qaFiltro").onchange = () => pintarQALeccion(false);
+$("#qaNueva").onclick = () => { $("#fPregunta").hidden = false; $("#fPregunta").titulo.focus(); };
+$("#qaCancelar").onclick = () => { $("#fPregunta").hidden = true; };
+$("#fPregunta").onsubmit = async e => {
+  e.preventDefault(); const f = e.target;
+  try { await api("preguntas", {video: videos()[cur].id, ...Object.fromEntries(new FormData(f))}); } catch(ex){ return toast(ex.message); }
+  f.reset(); f.hidden = true; $("#qaFiltro").value = "esta"; pintarQALeccion();
+};
+// <details> no avisa al re-pintar: se recuerda cuales estaban abiertas
+document.addEventListener("toggle", e => { if (e.target.matches?.("details.qa")) abiertas[e.target.open ? "add" : "delete"](+e.target.dataset.id); }, true);
+document.addEventListener("submit", async e => {
+  const f = e.target; if (!f.matches(".fResp")) return; e.preventDefault();
+  try { await api("respuestas", {pregunta: +f.dataset.id, texto: f.texto.value}); } catch(ex){ return toast(ex.message); }
+  abiertas.add(+f.dataset.id); refrescarQA();
+});
+document.addEventListener("click", async e => {
+  const q = e.target.closest("[data-borrar-q]"), a = e.target.closest("[data-borrar-a]");
+  if (q && confirm("¿Eliminar esta pregunta y sus respuestas?")){
+    try { await api("preguntas/borrar", {id: +q.dataset.borrarQ}); } catch(ex){ return toast(ex.message); }
+    refrescarQA();
+  }
+  if (a && confirm("¿Eliminar este anuncio?")){
+    try { await api("anuncios/borrar", {id: +a.dataset.borrarA}); } catch(ex){ return toast(ex.message); }
+    renderAnunciosAdmin();
+  }
+});
+
+async function pintarNotas(cargar = true){
+  if (cargar) try { NOTAS = await api("notas"); } catch(ex){ return toast(ex.message); }
+  const v = videos()[cur]?.id, todas = $("#notasFiltro").value === "todas";
+  $("#notasLista").innerHTML = NOTAS.filter(n => todas || n.video === v).map(n => `<div class="nota-item"><button class="t-chip" data-ir="${esc(n.video)}|${n.t}" title="Ir a este momento">${mmss(n.t)}</button>
+    <div><small>Clase ${claseDe(n.video)} · ${esc(videos()[claseDe(n.video) - 1]?.titulo || "")}</small><p>${esc(n.texto)}</p></div>
+    <button class="icono-borrar" data-borrar-n="${n.id}" aria-label="Borrar nota">🗑</button></div>`).join("")
+    || `<p class="vacio">Escribe arriba y pulsa Guardar (o la tecla B) para crear una nota en el minuto actual del video.</p>`;
+}
+$("#notasFiltro").onchange = () => pintarNotas(false);
+$("#fNota").texto.onfocus = () => { vid.pause(); $("#fNota").texto.placeholder = `Crear una nueva nota en ${mmss(vid.currentTime || 0)}`; };
+$("#fNota").onsubmit = async e => {
+  e.preventDefault(); const f = e.target;
+  try { await api("notas", {video: videos()[cur].id, t: vid.currentTime || 0, texto: f.texto.value}); } catch(ex){ return toast(ex.message); }
+  f.reset(); pintarNotas();
+};
+$("#notasLista").onclick = async e => {
+  const ir = e.target.closest("[data-ir]"), del = e.target.closest("[data-borrar-n]");
+  if (ir){
+    const [v, t] = ir.dataset.ir.split("|"), i = claseDe(v) - 1;
+    if (i === cur) vid.currentTime = +t;
+    else if (bloqueado(i)) toast("Esa clase aún está bloqueada");
+    else { abrirVideo(i); vid.addEventListener("loadedmetadata", () => { vid.currentTime = +t; }, {once: true}); }
+  }
+  if (del){
+    try { await api("notas/borrar", {id: +del.dataset.borrarN}); } catch(ex){ return toast(ex.message); }
+    pintarNotas();
+  }
+};
+
+const htmlAnuncios = (L, admin) => L.map(a => `<article class="anuncio"><h3>${esc(a.titulo)}</h3><small>${esc(a.creado)}</small><p>${esc(a.texto)}</p>
+  ${admin ? `<button class="link-borrar" data-borrar-a="${a.id}">Eliminar anuncio</button>` : ""}</article>`).join("")
+  || `<div class="vacio"><h3>Aún no se han publicado anuncios</h3><p>Aquí aparecerán los avisos y novedades de la capacitación.</p></div>`;
+async function pintarAnunciosLeccion(){
+  try { $("#anunLista").innerHTML = htmlAnuncios(await api("anuncios"), false); } catch(ex){ toast(ex.message); }
+}
+
+/* ---------- admin: preguntas y anuncios ---------- */
+function renderPreguntasAdmin(){
+  $("#main").innerHTML = `<div class="admin-head"><div><small>Panel de administración</small><h1>Preguntas del personal</h1><p>Responde las dudas sobre los videos; tus respuestas aparecen como "Instructor".</p></div></div>
+    <div class="barra-admin"><input id="qaBuscarA" type="search" placeholder="Buscar preguntas…" aria-label="Buscar preguntas">
+      <select id="qaFiltroA" aria-label="Filtrar" style="width:auto;margin:0"><option value="todas">Todas</option><option value="sin">Sin respuesta del instructor</option></select></div>
+    <div id="qaAdmin"></div>`;
+  $("#qaBuscarA").oninput = () => pintarQAAdmin(false);
+  $("#qaFiltroA").onchange = () => pintarQAAdmin(false);
+  pintarQAAdmin();
+}
+async function pintarQAAdmin(cargar = true){
+  refrescarQA = pintarQAAdmin;
+  if (cargar) try { QA = await api("preguntas"); } catch(ex){ return toast(ex.message); }
+  const sinResp = q => !q.respuestas.some(r => r.rol === "admin"), q = $("#qaBuscarA").value.toLowerCase();
+  $("#qaFiltroA").options[1].text = `Sin respuesta del instructor (${QA.filter(sinResp).length})`;
+  $("#qaAdmin").innerHTML = htmlQA(QA.filter(x => ($("#qaFiltroA").value === "todas" || sinResp(x)) && (x.titulo + " " + x.texto + " " + x.autor).toLowerCase().includes(q)));
+}
+async function renderAnunciosAdmin(){
+  let L; try { L = await api("anuncios"); } catch(ex){ return toast(ex.message); }
+  $("#main").innerHTML = `<div class="admin-head"><div><small>Panel de administración</small><h1>Anuncios</h1><p>Avisos para todo el personal. El más reciente aparece en su pantalla de inicio.</p></div></div>
+    <form id="fAnuncio" class="caja-form" style="margin-top:22px"><label>Título<input name="titulo" required maxlength="150"></label><label>Mensaje<textarea name="texto" required maxlength="2000"></textarea></label>
+      <div class="mbotones"><button class="btn azul" style="width:auto">Publicar anuncio</button></div></form>
+    <div>${htmlAnuncios(L, true)}</div>`;
+  $("#fAnuncio").onsubmit = async e => {
+    e.preventDefault();
+    try { await api("anuncios", Object.fromEntries(new FormData(e.target))); } catch(ex){ return toast(ex.message); }
+    toast("Anuncio publicado"); renderAnunciosAdmin();
+  };
+}
+function irA(v){
+  if (!D) return;
+  if (D.usuario.rol === "usuario") return $("#leccion").hidden ? scrollTo(0, 0) : cerrarVideo();
+  v ||= "usuarios";
+  $("#links").querySelectorAll("a").forEach(a => a.classList.toggle("activo", a.dataset.v === v));
+  ({usuarios: renderAdmin, jefes: renderJefesAdmin, preguntas: renderPreguntasAdmin, anuncios: renderAnunciosAdmin})[v](); scrollTo(0, 0);
+}
+$("#links").onclick = e => { e.preventDefault(); const a = e.target.closest("a"); if (a) irA(a.dataset.v); };
+$(".marca").onclick = e => { e.preventDefault(); irA(); };
+
+/* ---------- plantas y jefes de planta ---------- */
+let PLANTAS = [], filtroPlanta = "", refrescarPanel = () => {};
+const deLaPlanta = () => A.usuarios.filter(u => !filtroPlanta || u.sucursal === filtroPlanta);
+const opcionesPlanta = actual => (PLANTAS.includes(actual) ? "" : `<option value="" selected disabled>${actual ? `Elige una sucursal/planta (antes: ${esc(actual)})` : "Selecciona una sucursal/planta"}</option>`)
+  + PLANTAS.map(p => `<option${p === actual ? " selected" : ""}>${esc(p)}</option>`).join("");
+fetch("api/plantas").then(r => r.json()).then(L => { PLANTAS = L; $("#selPlanta").insertAdjacentHTML("beforeend", L.map(p => `<option>${esc(p)}</option>`).join("")); }).catch(() => {});
+
+async function renderJefesAdmin(){
+  refrescarPanel = renderJefesAdmin;
+  try { A = await api("admin"); } catch(ex){ return toast(ex.message); }
+  $("#main").innerHTML = `<div class="admin-head"><div><small>Panel de administración</small><h1>Jefes de planta</h1><p>Cada jefe solo ve el avance del personal de su planta y puede restablecerles la contraseña.</p></div></div>
+    <div class="barra-admin"><button class="btn azul" style="width:auto" data-acc-nuevo>+ Nuevo jefe de planta</button></div>
+    <div class="tabla"><table><thead><tr><th>Sucursal/Planta</th><th>Nombre</th><th>Usuario</th><th>Alta</th><th></th></tr></thead><tbody>
+    ${A.jefes.map(j => `<tr class="jefe-fila" data-uid="${j.id}"><td data-l="Sucursal/Planta"><b>${esc(j.sucursal)}</b></td><td data-l="Nombre">${esc(j.nombre)}</td><td data-l="Usuario">@${esc(j.usuario)}</td><td data-l="Alta">${esc(j.creado)}</td>
+      <td><div class="acciones-u" style="margin:0;padding:0;border:0"><button class="btn borde" data-acc="editar_jefe" data-uid="${j.id}">✎ Editar</button><button class="btn borde" data-acc="password" data-uid="${j.id}">🔑 Contraseña</button><button class="btn borde peligro" data-acc="eliminar" data-uid="${j.id}">Quitar</button></div></td></tr>`).join("")
+      || `<tr><td colspan="5" class="vacio">Aún no hay jefes de planta.</td></tr>`}</tbody></table></div>`;
+  $("[data-acc-nuevo]").onclick = () => gestionar("jefe", null);
+}
+
+/* ---------- fecha limite y descarga a Excel ---------- */
+const fechaTxt = f => new Date(f + "T12:00").toLocaleDateString("es-MX", {day: "numeric", month: "long", year: "numeric"});
+const diasPara = f => Math.round((new Date(f + "T00:00") - new Date(new Date().toDateString())) / 864e5);  // dias de calendario: 0 = hoy
+const atrasado = u => !!A.fechaLimite && diasPara(A.fechaLimite) < 0 && estadoU(u) !== "terminado";
+function avisoLimite(total, aprobadas){
+  const f = D.fechaLimite;
+  if (!f || aprobadas >= total) return "";
+  const d = diasPara(f), faltan = total - aprobadas;
+  const cuando = d < 0 ? "La fecha límite ya pasó" : d === 0 ? "Hoy es el último día" : `Faltan ${d} día${d > 1 ? "s" : ""}`;
+  return `<div class="aviso${d < 0 ? " vencido" : d <= 3 ? " urgente" : ""}">📅 <span><b>${cuando}</b> para terminar el curso (fecha límite: ${fechaTxt(f)}). Te ${faltan > 1 ? "faltan" : "falta"} ${faltan} de ${total} clases.</span></div>`;
+}
+// un nombre como =HYPERLINK(...) se volveria formula al abrir el CSV: el apostrofo lo deja como texto
+const sinFormula = t => /^[=+\-@\t\r]/.test(t) ? "'" + t : t;
+// CSV con BOM: Excel lo abre directo con acentos correctos
+function descargarExcel(){
+  const estado = {terminado: "Terminado", progreso: "En progreso", sin: "Sin iniciar"};
+  const cab = ["Sucursal/Planta", "No. empleado", "Nombre", "Usuario", "Empresa", "Puesto", "Registro", "Clases aprobadas", "Total de clases", "Promedio", "Estado", "Atrasado", "Última actividad",
+    ...A.videos.map((v, i) => `Clase ${i + 1}: ${v.titulo}`)];
+  const filas = filasVisibles().map(u => [u.sucursal, u.empleado, u.nombre, u.usuario, u.empresa, u.puesto, u.creado, u.aprobados, u.total, u.promedio ?? "", estado[estadoU(u)], atrasado(u) ? "Sí" : "No", u.ultimo,
+    ...A.videos.map(v => { const d = u.detalle[v.id]; return !d ? "Pendiente" : d.aprobado ? `Aprobado ${d.calificacion}/5` : d.visto ? "Visto, sin aprobar" : `Viendo ${d.avance ?? 0}%`; })]);
+  const csv = "\ufeff" + [cab, ...filas].map(f => f.map(c => `"${sinFormula(String(c ?? "")).replace(/"/g, '""')}"`).join(",")).join("\r\n");
+  const planta = (D.usuario.rol === "jefe" ? D.usuario.sucursal : filtroPlanta || "todas").toLowerCase().replace(/\s+/g, "-");
+  const a = Object.assign(document.createElement("a"), {href: URL.createObjectURL(new Blob([csv], {type: "text/csv;charset=utf-8"})), download: `capacitame-avance-${planta}-${new Date().toISOString().slice(0, 10)}.csv`});
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+cargar();
+pintarMuro();
+</script>
+</body>
+</html>

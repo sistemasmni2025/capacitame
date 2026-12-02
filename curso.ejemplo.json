@@ -1,0 +1,115 @@
+{
+ "titulo": "Curso de ejemplo",
+ "aprobar": 4,
+ "plantas": [
+  "ACAMBARO",
+  "AGUASCALIENTES",
+  "ARANDAS",
+  "BALVANERA",
+  "CELAYA",
+  "CULIACAN",
+  "DOLORES",
+  "ECATEPEC",
+  "GUADALAJARA",
+  "IRAPUATO",
+  "LA PIEDAD",
+  "LAZARO CARDENAS",
+  "LEON",
+  "MAZATLAN",
+  "MONTERREY",
+  "MORELIA",
+  "MOROLEON",
+  "PUEBLA",
+  "QUERETARO",
+  "SALVATIERRA",
+  "SAN JOSE ITURBIDE",
+  "SAN JUAN DEL RIO",
+  "SAN LUIS DE LA PAZ",
+  "SAN LUIS POTOSI",
+  "SAN MIGUEL ALLENDE",
+  "TECAMAC",
+  "TLAHUAC",
+  "TLALNEPANTLA",
+  "TOLUCA",
+  "TULA",
+  "URUAPAN",
+  "VERACRUZ",
+  "VILLA NICOLAS",
+  "XALAPA",
+  "YAUTEPEC"
+ ],
+ "bloques": [
+  {
+   "titulo": "Bloque 0 · Ejemplo",
+   "videos": [
+    "v01"
+   ]
+  }
+ ],
+ "videos": [
+  {
+   "id": "v01",
+   "segundos": 392,
+   "titulo": "Video de ejemplo",
+   "descripcion": "Copia este archivo como curso.json y reemplaza los videos, bloques y preguntas por los reales.",
+   "resumen": [
+    "Cada video necesita \"segundos\" (duración real) para poder marcarse como visto",
+    "\"r\" es el índice (0-3) de la respuesta correcta y nunca se envía al navegador"
+   ],
+   "archivo": "videos/ejemplo.mp4",
+   "duracionTexto": "7 min",
+   "preguntas": [
+    {
+     "p": "Pregunta de ejemplo 1",
+     "o": [
+      "Opción A",
+      "Opción B",
+      "Opción C",
+      "Opción D"
+     ],
+     "r": 0
+    },
+    {
+     "p": "Pregunta de ejemplo 2",
+     "o": [
+      "Opción A",
+      "Opción B",
+      "Opción C",
+      "Opción D"
+     ],
+     "r": 1
+    },
+    {
+     "p": "Pregunta de ejemplo 3",
+     "o": [
+      "Opción A",
+      "Opción B",
+      "Opción C",
+      "Opción D"
+     ],
+     "r": 2
+    },
+    {
+     "p": "Pregunta de ejemplo 4",
+     "o": [
+      "Opción A",
+      "Opción B",
+      "Opción C",
+      "Opción D"
+     ],
+     "r": 3
+    },
+    {
+     "p": "Pregunta de ejemplo 5",
+     "o": [
+      "Opción A",
+      "Opción B",
+      "Opción C",
+      "Opción D"
+     ],
+     "r": 0
+    }
+   ]
+  }
+ ]
+}

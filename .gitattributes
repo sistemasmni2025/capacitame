@@ -1,0 +1,3 @@
+# el servidor es Linux: instalar.sh y los .service deben quedar con LF
+* text=auto eol=lf
+*.bat text eol=crlf

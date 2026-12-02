@@ -1,0 +1,21 @@
+[Unit]
+Description=Capacitame - capacitacion Gas Express Nieto
+After=network.target
+
+[Service]
+User=capacitame
+WorkingDirectory=__APP__
+Environment=HOST=__HOST__ PREFIJO=__PREFIJO__ PYTHONUNBUFFERED=1
+ExecStart=__PY__ __APP__/server.py __PUERTO__
+Restart=always
+UMask=0027
+# permite escuchar en el puerto 80 sin correr como root
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=__APP__
+
+[Install]
+WantedBy=multi-user.target
